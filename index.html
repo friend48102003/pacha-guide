@@ -1,741 +1,722 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Roots of Pacha 帕夏時代 — 互動式攻略手冊 v5.2</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    :root {
-      --bg-parchment: #F5EFE6;
-      --card-bg: #FFFDF9;
-      --border-wood: #D3C5B4;
-      --text-earth: #4A3525;
-      --text-muted: #7C6352;
-      --accent-moss: #5B7052;
-      --accent-terracotta: #C26A4A;
-      --accent-gold: #D99B26;
-      --highlight-best: #FFF3D1;
-    }
-    body {
-      background-color: var(--bg-parchment);
-      color: var(--text-earth);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-    }
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-wood);
-      border-radius: 12px;
-      box-shadow: 0 2px 6px rgba(92, 64, 51, 0.06);
-    }
-    .tab-btn {
-      padding: 0.6rem 1.1rem;
-      border-radius: 9999px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      transition: all 0.15s ease;
-      border: 1px solid transparent;
-      white-space: nowrap;
-    }
-    .tab-btn.active {
-      background-color: var(--accent-terracotta);
-      color: #fff;
-      box-shadow: 0 2px 4px rgba(194, 106, 74, 0.3);
-    }
-    .tab-btn:not(.active) {
-      background-color: #EBE1D3;
-      color: var(--text-earth);
-      border-color: var(--border-wood);
-    }
-    .tab-btn:not(.active):hover {
-      background-color: #E2D5C3;
-    }
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.25rem;
-      padding: 0.25rem 0.65rem;
-      border-radius: 9999px;
-      font-size: 0.8rem;
-      font-weight: 500;
-      cursor: pointer;
-      border: 1px solid var(--border-wood);
-      background: #FFFDF9;
-      color: var(--text-earth);
-      transition: all 0.12s;
-    }
-    .pill.active {
-      background: var(--accent-moss);
-      color: #fff;
-      border-color: var(--accent-moss);
-    }
-    .best-cell {
-      background-color: var(--highlight-best);
-      font-weight: 700;
-      color: #9C5A00;
-    }
-    .table-wrap {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-    table {
-      border-collapse: collapse;
-      width: 100%;
-      font-size: 0.86rem;
-    }
-    th {
-      background-color: #EDE3D5;
-      color: var(--text-earth);
-      font-weight: 700;
-      padding: 0.6rem 0.5rem;
-      border-bottom: 2px solid var(--border-wood);
-      white-space: nowrap;
-      position: sticky;
-      top: 0;
-      z-index: 5;
-    }
-    td {
-      padding: 0.5rem;
-      border-bottom: 1px solid #E8DDD0;
-      vertical-align: middle;
-    }
-    tr:hover td {
-      background-color: #FAF4EC;
-    }
-    .icon-sm {
-      width: 24px;
-      height: 24px;
-      object-fit: contain;
-      image-rendering: pixelated;
-      flex-shrink: 0;
-    }
-    .icon-md {
-      width: 34px;
-      height: 34px;
-      object-fit: contain;
-      image-rendering: pixelated;
-      flex-shrink: 0;
-    }
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(45, 30, 20, 0.55);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 50;
-      padding: 1rem;
-    }
-    .modal-box {
-      background: var(--card-bg);
-      border: 2px solid var(--border-wood);
-      border-radius: 16px;
-      max-width: 720px;
-      width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.25);
-    }
-
-    /* === 成長階段表格 (Wiki 風格) === */
-    .stage-table-wrap {
-      overflow-x: auto;
-      margin-top: 0.5rem;
-      border: 2px solid #7C4D46;
-      border-radius: 6px;
-      background-color: #D9C6A3;
-    }
-    .stage-table {
-      width: 100%;
-      min-width: 480px;
-      border-collapse: collapse;
-      text-align: center;
-      color: #4A3525;
-      font-size: 0.85rem;
-    }
-    .stage-table th,
-    .stage-table td {
-      border: 1px solid #A88E72;
-      padding: 0.55rem 0.35rem;
-      vertical-align: middle;
-    }
-    .stage-table thead th {
-      background-color: #CEB792;
-      font-weight: 700;
-      color: #4A3525;
-      position: static;
-    }
-    .stage-table tbody tr:hover td {
-      background-color: inherit;
-    }
-    .stage-table td.stage-type {
-      font-weight: 600;
-      width: 104px;
-      background-color: #D2BD96;
-    }
-    .stage-table td.stage-seed {
-      background-color: #D9C6A3;
-    }
-    .stage-table img {
-      width: 56px;
-      height: 56px;
-      object-fit: contain;
-      image-rendering: pixelated;
-      display: inline-block;
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Roots of Pacha 互動式攻略手冊 v5.3.0</title>
+<style>
+  :root {
+    --bg: #1e1b18;
+    --surface: #28231f;
+    --surface-2: #332c26;
+    --border: #4a3f35;
+    --text: #f3ece1;
+    --muted: #b8aa98;
+    --accent: #d99b43;
+    --accent-soft: rgba(217, 155, 67, 0.16);
+    --green: #6fb274;
+    --crown: #f4c542;
+    --danger: #d96b52;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  header {
+    background: linear-gradient(180deg, #2d251e 0%, #231e19 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+  .header-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 1.25rem;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .badge-ver {
+    font-size: 0.72rem;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid rgba(217, 155, 67, 0.4);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  nav.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  nav.tabs button {
+    background: var(--surface-2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.15s;
+  }
+  nav.tabs button.active, nav.tabs button:hover {
+    background: var(--accent);
+    color: #1c1610;
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+  main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+  .controls {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    align-items: center;
+  }
+  .controls input[type="search"], .controls select {
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 0.9rem;
+  }
+  .pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .pill {
+    background: var(--surface-2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+  .pill.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    white-space: nowrap;
+  }
+  thead th {
+    background: #2f2822;
+    color: var(--accent);
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    cursor: pointer;
+    user-select: none;
+  }
+  tbody td {
+    padding: 9px 12px;
+    border-bottom: 1px solid rgba(74, 63, 53, 0.45);
+  }
+  tbody tr:hover {
+    background: rgba(217, 155, 67, 0.06);
+  }
+  .best-cell {
+    background: rgba(244, 197, 66, 0.16);
+    color: var(--crown);
+    font-weight: 700;
+    border-radius: 4px;
+  }
+  .crop-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .crop-name .sub {
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 400;
+  }
+  .tag {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    margin-right: 3px;
+  }
+  .tag.evolved {
+    background: rgba(138, 108, 217, 0.2);
+    border-color: rgba(138, 108, 217, 0.5);
+    color: #cdbdf5;
+  }
+  .grid-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+  .card h3 {
+    margin: 0 0 6px 0;
+    font-size: 1.05rem;
+    color: var(--accent);
+  }
+  .card .meta {
+    color: var(--muted);
+    font-size: 0.8rem;
+    margin-bottom: 10px;
+  }
+  .card ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.86rem;
+  }
+  .card li { margin-bottom: 4px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .note-box {
+    background: var(--accent-soft);
+    border: 1px solid rgba(217, 155, 67, 0.35);
+    color: var(--text);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    margin-bottom: 14px;
+  }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .muted { color: var(--muted); }
+  .crown-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--crown);
+    font-weight: 700;
+  }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.78rem;
+    padding: 24px 16px 40px;
+  }
+</style>
 </head>
-<body class="min-h-screen pb-16">
-  <!-- Header -->
-  <header class="bg-[#5C4033] text-[#FAF4EC] shadow-md sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5">
-        <span class="text-2xl">🌾</span>
-        <div>
-          <h1 class="text-lg font-bold leading-tight">Roots of Pacha 互動式攻略手冊</h1>
-          <p class="text-xs text-[#E5D5C3]">資料版本 v5.2.0｜68 筆作物與樹產物・22 張精確加工表・50/52 成長階段圖</p>
-        </div>
-      </div>
-      <div class="flex items-center gap-2">
-        <input id="globalSearch" type="text" placeholder="搜尋作物、魚類、設備..."
-          class="px-3 py-1.5 rounded-full text-sm text-[#4A3525] bg-[#FAF4EC] border border-[#D3C5B4] focus:outline-none focus:ring-2 focus:ring-[#C26A4A] w-48 sm:w-64" />
-      </div>
-    </div>
-  </header>
-
-  <!-- Navigation Tabs -->
-  <nav class="max-w-7xl mx-auto px-4 pt-4 pb-2 flex gap-2 overflow-x-auto">
-    <button class="tab-btn active" data-tab="crops">🌱 農業總表 (68)</button>
-    <button class="tab-btn" data-tab="matrix">👑 加工收益矩陣</button>
-    <button class="tab-btn" data-tab="processors">⚙️ 加工設備規則</button>
-    <button class="tab-btn" data-tab="fish">🐟 水生加工總表 (45)</button>
-    <button class="tab-btn" data-tab="composter">♻️ 堆肥桶配方 (15)</button>
-  </nav>
-
-  <!-- Main Content -->
-  <main class="max-w-7xl mx-auto px-4 pt-2">
-    <!-- Tab 1: Crops -->
-    <section id="tab-crops" class="tab-panel">
-      <div class="card p-3 mb-3 flex flex-wrap items-center gap-2 justify-between">
-        <div class="flex flex-wrap gap-1.5 items-center" id="seasonFilters">
-          <span class="text-xs font-bold text-[#7C6352] mr-1">季節：</span>
-          <button class="pill active" data-season="ALL">全部</button>
-          <button class="pill" data-season="春">春</button>
-          <button class="pill" data-season="夏">夏</button>
-          <button class="pill" data-season="秋">秋</button>
-          <button class="pill" data-season="冬">冬</button>
-        </div>
-        <div class="flex flex-wrap gap-1.5 items-center" id="catFilters">
-          <span class="text-xs font-bold text-[#7C6352] mr-1">種類：</span>
-          <button class="pill active" data-cat="ALL">全部</button>
-          <button class="pill" data-cat="蔬菜">蔬菜</button>
-          <button class="pill" data-cat="根莖">根莖</button>
-          <button class="pill" data-cat="穀粒">穀粒</button>
-          <button class="pill" data-cat="豆類">豆類</button>
-          <button class="pill" data-cat="水果">水果</button>
-          <button class="pill" data-cat="種子">種子</button>
-          <button class="pill" data-cat="樹果">樹果／樹產物</button>
-        </div>
-      </div>
-
-      <div class="card table-wrap">
-        <table id="cropsTable">
-          <thead>
-            <tr>
-              <th class="text-left">作物</th>
-              <th class="text-center">種類</th>
-              <th class="text-left">種子／來源</th>
-              <th class="text-center">生長／再生</th>
-              <th class="text-center">季節</th>
-              <th class="text-right">野生</th>
-              <th class="text-right">普通</th>
-              <th class="text-right">優質</th>
-              <th class="text-right">上乘</th>
-              <th class="text-right">極佳</th>
-              <th class="text-center">操作</th>
-            </tr>
-          </thead>
-          <tbody id="cropsTbody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Tab 2: Matrix -->
-    <section id="tab-matrix" class="tab-panel hidden">
-      <div class="card p-3 mb-3 flex flex-wrap items-center justify-between gap-2 text-sm">
-        <div>
-          <span class="font-bold text-[#9C5A00]">👑 說明：</span>
-          <span class="text-[#7C6352]">以下均直接讀取 Wiki 精確貢獻值表（v5 共 20 張表），每列自動高亮最高收益加工路線。</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <label class="text-xs font-bold text-[#7C6352]">顯示品質：</label>
-          <select id="matrixQuality" class="px-2.5 py-1 rounded border border-[#D3C5B4] bg-white text-sm">
-            <option value="best" selected>極佳 (Best)</option>
-            <option value="fine">上乘 (Fine)</option>
-            <option value="good">優質 (Good)</option>
-            <option value="base">普通 (Base)</option>
-            <option value="wild">野生 (Wild)</option>
-          </select>
-        </div>
-      </div>
-      <div class="card table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th class="text-left">作物</th>
-              <th class="text-right">原作物</th>
-              <th class="text-right">果汁/油</th>
-              <th class="text-right">果乾</th>
-              <th class="text-right">果醬</th>
-              <th class="text-right">麵粉/植物肉</th>
-              <th class="text-right">發酵穀/蔬</th>
-              <th class="text-right">醃漬</th>
-              <th class="text-right">啤酒</th>
-              <th class="text-right">蜂蜜酒</th>
-              <th class="text-right">酒</th>
-              <th class="text-right">陳年酒</th>
-              <th class="text-right">熱紅酒</th>
-              <th class="text-left">最高收益</th>
-            </tr>
-          </thead>
-          <tbody id="matrixTbody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Tab 3: Processors -->
-    <section id="tab-processors" class="tab-panel hidden">
-      <div id="processorsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-    </section>
-
-    <!-- Tab 4: Fish -->
-    <section id="tab-fish" class="tab-panel hidden">
-      <div class="card p-3 mb-3 text-sm text-[#7C6352]">
-        🐟 收錄全部 <b>45 種水生動物</b> 普通品質 (Base) 貢獻值比較：醃漬桶公式 <code>×4 + 30</code>，發酵器 <code>×3</code>，煙燻架 <code>×2</code>，太陽能乾燥器 <code>×1.6</code>。
-      </div>
-      <div class="card table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th class="text-left">水生動物 (英文)</th>
-              <th class="text-right">魚乾 (est.)</th>
-              <th class="text-right">煙燻 (est.)</th>
-              <th class="text-right">發酵 (est.)</th>
-              <th class="text-right">醃漬魚 (Wiki 精確)</th>
-            </tr>
-          </thead>
-          <tbody id="fishTbody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Tab 5: Composter -->
-    <section id="tab-composter" class="tab-panel hidden">
-      <div class="card p-4 mb-3 flex items-center gap-3">
-        <img id="composterHeaderIcon" class="icon-md" alt="堆肥桶" />
-        <div>
-          <h2 class="font-bold text-base">堆肥桶（Composter）配方總表</h2>
-          <p class="text-xs text-[#7C6352]">被動使用、不消耗體力｜單次容量：2 格｜解鎖條件：完成點子「堆肥（Composting）」</p>
-        </div>
-      </div>
-      <div class="card table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th class="text-left">投入原料</th>
-              <th class="text-left">產出成品</th>
-              <th class="text-center">耗時 (小時)</th>
-              <th class="text-left">效果說明</th>
-            </tr>
-          </thead>
-          <tbody id="composterTbody"></tbody>
-        </table>
-      </div>
-    </section>
-  </main>
-
-  <!-- Detail Modal -->
-  <div id="detailModal" class="modal-backdrop hidden">
-    <div class="modal-box p-5">
-      <div class="flex items-start justify-between gap-3 mb-3 border-b border-[#E8DDD0] pb-3">
-        <div class="flex items-center gap-3">
-          <img id="modalIcon" class="icon-md" alt="" />
-          <div>
-            <h3 id="modalTitle" class="text-lg font-bold"></h3>
-            <p id="modalSub" class="text-xs text-[#7C6352]"></p>
-          </div>
-        </div>
-        <button id="closeModal" class="text-xl font-bold text-[#7C6352] hover:text-[#4A3525] px-2">✕</button>
-      </div>
-      <div id="modalBody" class="space-y-4 text-sm"></div>
-    </div>
+<body>
+<header>
+  <div class="header-inner">
+    <h1>🌾 Roots of Pacha 互動式攻略手冊 <span class="badge-ver">v5.3.0</span></h1>
+    <nav class="tabs" id="main-tabs">
+      <button class="active" data-tab="crops">農業總表 (68)</button>
+      <button data-tab="matrix">加工收益矩陣</button>
+      <button data-tab="processors">加工設備 (14)</button>
+      <button data-tab="composter">堆肥桶配方</button>
+    </nav>
   </div>
+</header>
 
-  <script>
-    const DATA = {"meta": {"version": "5.2.0", "updated_at": "2026-12-23", "total_general_crops": 52, "total_tree_products": 16, "total_processors": 14, "total_honey": 18, "notes": ["進化作物與無野生來源項目之 wild 貢獻值皆設為 null（對應原表 '-'）。", "藍玉米 (Blue Corn) 極佳貢獻值已依確認修正為 76。", "已補齊堆肥桶 (Composter) 與紡錘 (Spindle Whorl) 規則，加工設備共 14 個（外加蜂巢 Bee Hive 共 15 個圖標）。", "已整合 18 種蜂蜜（野蜜＋17 種作物蜂蜜）與 Wiki 精確加工貢獻值表。", "v4 更新：補齊全部 68 種作物與樹類產物圖標 (cropIcons)、全部 14 個標準設備＋蜂巢圖標 (deviceIcons)、50 張種子地圖 (seedMaps，含 14 種月亮洞穴進化作物共用 MoonCave_3.png) 以及 5 種作物分類圖標 (categoryIcons)。", "v5 更新：補齊來自 Wiki 截圖的 10 大加工品精確貢獻值表（aged_wine 陳年酒、juice 果汁、wine 酒、mulled_wine 熱紅酒、mead 蜂蜜酒、jam 果醬、dried_fruit 果乾、flour 麵粉、oil 油、plant_meat 植物肉）。", "v5 補完：已補齊最後一張 beer（啤酒，10 種）精確貢獻值表，exact_processing_tables 共計 20 張完整表。", "v5.2.0 更新：修正豆子、鷹嘴豆、冬豌豆之醃漬數值為新版 ×4+30 公式；補齊 4 種豆類＋紅肉／白肉之乾貨 (dried_meat) 與煙燻 (smoked_meat) 數據；修正奶油南瓜乾上乘數值筆誤 (164 → 194)。"]}, "general_crops": [{"id": 1, "key": "amaranth", "zh": "莧菜", "en": "Amaranth", "category": "穀粒", "location": "草原", "growth": 11, "regrowth": 4, "seasons": ["夏"], "contrib": {"wild": 12, "base": 15, "good": 18, "fine": 21, "best": 24}, "note": ""}, {"id": 2, "key": "beans", "zh": "豆子", "en": "Beans", "category": "豆類", "location": "森林", "growth": 4, "regrowth": 5, "seasons": ["春"], "contrib": {"wild": 11, "base": 14, "good": 17, "fine": 20, "best": 23}, "note": ""}, {"id": 3, "key": "beets", "zh": "甜菜", "en": "Beets", "category": "根莖", "location": "草原", "growth": 6, "regrowth": null, "seasons": ["春", "冬"], "contrib": {"wild": 24, "base": 32, "good": 39, "fine": 45, "best": 52}, "note": ""}, {"id": 4, "key": "black_sesame", "zh": "黑芝麻", "en": "Black Sesame", "category": "種子", "location": "月亮洞穴", "growth": 8, "regrowth": 4, "seasons": ["春", "夏"], "contrib": {"wild": null, "base": 15, "good": 18, "fine": 21, "best": 24}, "note": "進化作物"}, {"id": 5, "key": "blue_corn", "zh": "藍玉米", "en": "Blue Corn", "category": "穀粒", "location": "月亮洞穴", "growth": 9, "regrowth": null, "seasons": ["秋"], "contrib": {"wild": null, "base": 47, "good": 57, "fine": 66, "best": 76}, "note": "進化作物"}, {"id": 6, "key": "broccoli", "zh": "花椰菜", "en": "Broccoli", "category": "蔬菜", "location": "森林", "growth": 9, "regrowth": null, "seasons": ["冬"], "contrib": {"wild": 29, "base": 38, "good": 46, "fine": 54, "best": 61}, "note": ""}, {"id": 7, "key": "buckwheat", "zh": "蕎麥", "en": "Buckwheat", "category": "穀粒", "location": "草原", "growth": 6, "regrowth": null, "seasons": ["秋"], "contrib": {"wild": 24, "base": 32, "good": 39, "fine": 45, "best": 52}, "note": ""}, {"id": 8, "key": "butternut_squash", "zh": "奶油南瓜", "en": "Butternut Squash", "category": "蔬菜", "location": "森林", "growth": 13, "regrowth": null, "seasons": ["夏", "秋"], "contrib": {"wild": 35, "base": 46, "good": 56, "fine": 65, "best": 74}, "note": ""}, {"id": 9, "key": "cabbage", "zh": "高麗菜", "en": "Cabbage", "category": "蔬菜", "location": "森林", "growth": 7, "regrowth": null, "seasons": ["秋"], "contrib": {"wild": 26, "base": 34, "good": 41, "fine": 48, "best": 55}, "note": ""}, {"id": 10, "key": "carrot", "zh": "胡蘿蔔", "en": "Carrot", "category": "根莖", "location": "河間地／森林", "growth": 4, "regrowth": null, "seasons": ["春"], "contrib": {"wild": 21, "base": 28, "good": 34, "fine": 40, "best": 45}, "note": ""}, {"id": 11, "key": "cassava", "zh": "木薯", "en": "Cassava", "category": "根莖", "location": "叢林", "growth": 6, "regrowth": null, "seasons": ["秋"], "contrib": {"wild": 24, "base": 32, "good": 39, "fine": 45, "best": 52}, "note": ""}, {"id": 12, "key": "chile", "zh": "辣椒", "en": "Chile", "category": "蔬菜", "location": "草原", "growth": 14, "regrowth": 3, "seasons": ["夏", "秋"], "contrib": {"wild": 7, "base": 9, "good": 11, "fine": 13, "best": 15}, "note": ""}, {"id": 13, "key": "corn", "zh": "玉米", "en": "Corn", "category": "穀粒", "location": "草原", "growth": 9, "regrowth": null, "seasons": ["秋"], "contrib": {"wild": 29, "base": 38, "good": 46, "fine": 54, "best": 61}, "note": ""}, {"id": 14, "key": "curly_kale", "zh": "羽衣甘藍", "en": "Curly Kale", "category": "蔬菜", "location": "月亮洞穴", "growth": 6, "regrowth": null, "seasons": ["春", "夏"], "contrib": {"wild": null, "base": 38, "good": 46, "fine": 54, "best": 61}, "note": "進化作物"}, {"id": 15, "key": "eggplant", "zh": "茄子", "en": "Eggplant", "category": "蔬菜", "location": "河間地", "growth": 7, "regrowth": 3, "seasons": ["夏"], "contrib": {"wild": 8, "base": 10, "good": 12, "fine": 14, "best": 16}, "note": ""}, {"id": 16, "key": "fennel", "zh": "茴香", "en": "Fennel", "category": "蔬菜", "location": "森林", "growth": 10, "regrowth": null, "seasons": ["秋"], "contrib": {"wild": 30, "base": 40, "good": 48, "fine": 56, "best": 64}, "note": ""}, {"id": 17, "key": "garbanzo", "zh": "鷹嘴豆", "en": "Garbanzo", "category": "豆類", "location": "草原", "growth": 8, "regrowth": 6, "seasons": ["夏", "秋"], "contrib": {"wild": 12, "base": 15, "good": 18, "fine": 21, "best": 24}, "note": ""}, {"id": 18, "key": "garlic", "zh": "大蒜", "en": "Garlic", "category": "根莖", "location": "草原", "growth": 4, "regrowth": null, "seasons": ["春"], "contrib": {"wild": 21, "base": 28, "good": 34, "fine": 40, "best": 45}, "note": ""}, {"id": 19, "key": "giant_leek", "zh": "巨蔥", "en": "Giant Leek", "category": "根莖", "location": "月亮洞穴", "growth": 4, "regrowth": null, "seasons": ["春"], "contrib": {"wild": null, "base": 32, "good": 39, "fine": 45, "best": 52}, "note": "進化作物"}, {"id": 20, "key": "grapes", "zh": "葡萄", "en": "Grapes", "category": "水果", "location": "紅樹林島", "growth": 10, "regrowth": 3, "seasons": ["秋"], "contrib": {"wild": 9, "base": 12, "good": 15, "fine": 17, "best": 20}, "note": ""}, {"id": 21, "key": "kohlrabi", "zh": "甘藍", "en": "Kohlrabi", "category": "蔬菜", "location": "森林", "growth": 5, "regrowth": null, "seasons": ["冬"], "contrib": {"wild": 23, "base": 30, "good": 36, "fine": 42, "best": 48}, "note": ""}, {"id": 22, "key": "lentils", "zh": "扁豆", "en": "Lentils", "category": "豆類", "location": "莫格拉尼平原", "growth": 12, "regrowth": 3, "seasons": ["春"], "contrib": {"wild": 10, "base": 13, "good": 16, "fine": 19, "best": 21}, "note": ""}, {"id": 23, "key": "lettuce", "zh": "萵苣", "en": "Lettuce", "category": "蔬菜", "location": "河間地", "growth": 4, "regrowth": null, "seasons": ["冬"], "contrib": {"wild": 21, "base": 28, "good": 34, "fine": 40, "best": 45}, "note": ""}, {"id": 24, "key": "millet", "zh": "小米", "en": "Millet", "category": "穀粒", "location": "叢林", "growth": 6, "regrowth": null, "seasons": ["夏"], "contrib": {"wild": 24, "base": 32, "good": 39, "fine": 45, "best": 52}, "note": ""}, {"id": 25, "key": "oats", "zh": "燕麥", "en": "Oats", "category": "穀粒", "location": "草原", "growth": 6, "regrowth": null, "seasons": ["冬"], "contrib": {"wild": 24, "base": 32, "good": 39, "fine": 45, "best": 52}, "note": ""}, {"id": 26, "key": "onion", "zh": "洋蔥", "en": "Onion", "category": "根莖", "location": "森林", "growth": 7, "regrowth": 4, "seasons": ["秋"], "contrib": {"wild": 10, "base": 13, "good": 16, "fine": 19, "best": 21}, "note": ""}, {"id": 27, "key": "orange_bell_pepper", "zh": "橘甜椒", "en": "Orange Bell Pepper", "category": "蔬菜", "location": "月亮洞穴", "growth": 14, "regrowth": 3, "seasons": ["夏", "秋"], "contrib": {"wild": null, "base": 13, "good": 16, "fine": 19, "best": 21}, "note": "進化作物"}, {"id": 28, "key": "orange_carrot", "zh": "橘胡蘿蔔", "en": "Orange Carrot", "category": "根莖", "location": "月亮洞穴", "growth": 4, "regrowth": null, "seasons": ["春"], "contrib": {"wild": null, "base": 32, "good": 39, "fine": 45, "best": 52}, "note": "進化作物"}, {"id": 29, "key": "pineapple", "zh": "鳳梨", "en": "Pineapple", "category": "水果", "location": "叢林", "growth": 18, "regrowth": null, "seasons": ["夏"], "contrib": {"wild": 42, "base": 56, "good": 68, "fine": 79, "best": 90}, "note": ""}, {"id": 30, "key": "potato", "zh": "馬鈴薯", "en": "Potato", "category": "根莖", "location": "森林", "growth": 6, "regrowth": null, "seasons": ["春"], "contrib": {"wild": 24, "base": 32, "good": 39, "fine": 45, "best": 52}, "note": ""}, {"id": 31, "key": "prickly_pear", "zh": "仙人掌果", "en": "Prickly Pear", "category": "水果", "location": "海灘", "growth": 9, "regrowth": 3, "seasons": ["秋"], "contrib": {"wild": 9, "base": 11, "good": 14, "fine": 16, "best": 18}, "note": ""}, {"id": 32, "key": "pumpkin", "zh": "南瓜", "en": "Pumpkin", "category": "蔬菜", "location": "河間地", "growth": 15, "regrowth": null, "seasons": ["秋"], "contrib": {"wild": 38, "base": 50, "good": 61, "fine": 70, "best": 80}, "note": ""}, {"id": 33, "key": "purple_cauliflower", "zh": "紫花椰菜", "en": "Purple Cauliflower", "category": "蔬菜", "location": "月亮洞穴", "growth": 9, "regrowth": null, "seasons": ["冬"], "contrib": {"wild": null, "base": 47, "good": 57, "fine": 66, "best": 76}, "note": "進化作物"}, {"id": 34, "key": "quinoa", "zh": "藜麥", "en": "Quinoa", "category": "穀粒", "location": "森林", "growth": 9, "regrowth": null, "seasons": ["春"], "contrib": {"wild": 29, "base": 38, "good": 46, "fine": 54, "best": 61}, "note": ""}, {"id": 35, "key": "rainbow_chard", "zh": "彩虹甜菜", "en": "Rainbow Chard", "category": "根莖", "location": "月亮洞穴", "growth": 6, "regrowth": null, "seasons": ["春", "冬"], "contrib": {"wild": null, "base": 38, "good": 46, "fine": 54, "best": 61}, "note": "進化作物"}, {"id": 36, "key": "red_cabbage", "zh": "紫甘藍", "en": "Red Cabbage", "category": "蔬菜", "location": "月亮洞穴", "growth": 7, "regrowth": null, "seasons": ["秋"], "contrib": {"wild": null, "base": 41, "good": 50, "fine": 58, "best": 66}, "note": "進化作物"}, {"id": 37, "key": "rice", "zh": "稻米", "en": "Rice", "category": "穀粒", "location": "山之島", "growth": 9, "regrowth": null, "seasons": ["夏"], "contrib": {"wild": 21, "base": 38, "good": 46, "fine": 54, "best": 61}, "note": ""}, {"id": 38, "key": "rye", "zh": "黑麥", "en": "Rye", "category": "穀粒", "location": "莫格拉之火", "growth": 8, "regrowth": null, "seasons": ["冬"], "contrib": {"wild": 27, "base": 36, "good": 44, "fine": 51, "best": 58}, "note": ""}, {"id": 39, "key": "sea_kale", "zh": "海芥藍", "en": "Sea Kale", "category": "蔬菜", "location": "海灘", "growth": 6, "regrowth": null, "seasons": ["春", "夏"], "contrib": {"wild": 24, "base": 32, "good": 39, "fine": 45, "best": 52}, "note": ""}, {"id": 40, "key": "sesame", "zh": "芝麻", "en": "Sesame", "category": "種子", "location": "草原", "growth": 8, "regrowth": 4, "seasons": ["春", "夏"], "contrib": {"wild": 9, "base": 11, "good": 14, "fine": 16, "best": 18}, "note": ""}, {"id": 41, "key": "shallot", "zh": "紅蔥頭", "en": "Shallot", "category": "根莖", "location": "月亮洞穴", "growth": 7, "regrowth": 4, "seasons": ["秋"], "contrib": {"wild": null, "base": 17, "good": 21, "fine": 24, "best": 28}, "note": "進化作物"}, {"id": 42, "key": "strawberry", "zh": "草莓", "en": "Strawberry", "category": "水果", "location": "森林", "growth": 6, "regrowth": 3, "seasons": ["夏"], "contrib": {"wild": 8, "base": 10, "good": 12, "fine": 14, "best": 16}, "note": ""}, {"id": 43, "key": "sunflower", "zh": "向日葵", "en": "Sunflower", "category": "種子", "location": "草原", "growth": 5, "regrowth": null, "seasons": ["夏", "秋"], "contrib": {"wild": 23, "base": 30, "good": 36, "fine": 42, "best": 48}, "note": ""}, {"id": 44, "key": "sweet_potato", "zh": "地瓜", "en": "Sweet Potato", "category": "根莖", "location": "森林", "growth": 7, "regrowth": null, "seasons": ["夏", "秋"], "contrib": {"wild": 26, "base": 34, "good": 41, "fine": 48, "best": 55}, "note": ""}, {"id": 45, "key": "teff", "zh": "苔麩", "en": "Teff", "category": "穀粒", "location": "洞穴馬區", "growth": 5, "regrowth": null, "seasons": ["夏"], "contrib": {"wild": 23, "base": 30, "good": 36, "fine": 42, "best": 48}, "note": ""}, {"id": 46, "key": "tomato", "zh": "番茄", "en": "Tomato", "category": "蔬菜", "location": "河間地", "growth": 10, "regrowth": 4, "seasons": ["春", "夏"], "contrib": {"wild": 9, "base": 11, "good": 14, "fine": 16, "best": 18}, "note": ""}, {"id": 47, "key": "tromboncino_squash", "zh": "長頸南瓜", "en": "Tromboncino Squash", "category": "蔬菜", "location": "月亮洞穴", "growth": 7, "regrowth": null, "seasons": ["夏", "秋"], "contrib": {"wild": null, "base": 59, "good": 71, "fine": 83, "best": 95}, "note": "進化作物"}, {"id": 48, "key": "wheat", "zh": "小麥", "en": "Wheat", "category": "穀粒", "location": "草原", "growth": 5, "regrowth": null, "seasons": ["春", "冬"], "contrib": {"wild": 23, "base": 30, "good": 36, "fine": 42, "best": 48}, "note": ""}, {"id": 49, "key": "peas", "zh": "冬豌豆", "en": "Peas", "category": "豆類", "location": "河間地", "growth": 12, "regrowth": 2, "seasons": ["冬"], "contrib": {"wild": 7, "base": 9, "good": 11, "fine": 13, "best": 15}, "note": ""}, {"id": 50, "key": "white_eggplant", "zh": "白茄子", "en": "White Eggplant", "category": "蔬菜", "location": "月亮洞穴", "growth": 7, "regrowth": null, "seasons": ["夏"], "contrib": {"wild": null, "base": 14, "good": 17, "fine": 20, "best": 23}, "note": "進化作物"}, {"id": 51, "key": "white_strawberry", "zh": "白草莓", "en": "White Strawberry", "category": "水果", "location": "月亮洞穴", "growth": 7, "regrowth": 4, "seasons": ["夏"], "contrib": {"wild": null, "base": 17, "good": 21, "fine": 24, "best": 28}, "note": "進化作物"}, {"id": 52, "key": "yellow_tomato", "zh": "黃番茄", "en": "Yellow Tomato", "category": "蔬菜", "location": "月亮洞穴", "growth": 10, "regrowth": 4, "seasons": ["春", "夏"], "contrib": {"wild": null, "base": 16, "good": 20, "fine": 23, "best": 26}, "note": "進化作物"}], "tree_products": [{"id": 1, "key": "mango", "zh": "芒果", "en": "Mango", "location": "叢林（Mango Tree）", "growth": null, "regrowth": null, "seasons": ["春", "夏"], "contrib": {"wild": 18, "base": 24, "good": 29, "fine": 34, "best": 39}, "note": ""}, {"id": 2, "key": "pomegranate", "zh": "石榴", "en": "Pomegranate", "location": "森林（Pomegranate Tree）", "growth": null, "regrowth": null, "seasons": ["春", "夏"], "contrib": {"wild": 6, "base": 8, "good": 10, "fine": 12, "best": 13}, "note": ""}, {"id": 3, "key": "fig", "zh": "無花果", "en": "Fig", "location": "莫格拉尼凍原", "growth": 20, "regrowth": 4, "seasons": ["春", "夏"], "contrib": {"wild": null, "base": 16, "good": 20, "fine": 23, "best": 26}, "note": ""}, {"id": 4, "key": "blackcurrant", "zh": "黑醋栗", "en": "Blackcurrant", "location": "莫格拉尼凍原", "growth": 20, "regrowth": 4, "seasons": ["春", "夏"], "contrib": {"wild": null, "base": 16, "good": 20, "fine": 23, "best": 26}, "note": ""}, {"id": 5, "key": "cherry", "zh": "櫻桃", "en": "Cherry", "location": "雅庫安群島", "growth": 28, "regrowth": 7, "seasons": ["春", "夏"], "contrib": {"wild": null, "base": 16, "good": 20, "fine": 23, "best": 26}, "note": ""}, {"id": 6, "key": "banana", "zh": "香蕉", "en": "Banana", "location": "雅庫安群島", "growth": null, "regrowth": null, "seasons": ["夏", "秋"], "contrib": {"wild": null, "base": 24, "good": 29, "fine": 34, "best": 39}, "note": ""}, {"id": 7, "key": "date", "zh": "棗子", "en": "Date", "location": "海灘", "growth": 21, "regrowth": 4, "seasons": ["夏", "秋"], "contrib": {"wild": 6, "base": 8, "good": 10, "fine": 12, "best": 13}, "note": "無「樹果」標籤，不可榨汁"}, {"id": 8, "key": "alma", "zh": "奈果", "en": "Alma", "location": "伊格羅克交換樹苗 (120)", "growth": null, "regrowth": null, "seasons": ["夏", "秋"], "contrib": {"wild": 6, "base": 8, "good": 10, "fine": 12, "best": 13}, "note": ""}, {"id": 9, "key": "citron", "zh": "枸櫞", "en": "Citron", "location": "伊格羅克交換樹苗 (132)", "growth": null, "regrowth": null, "seasons": ["春", "秋"], "contrib": {"wild": 9, "base": 12, "good": 15, "fine": 17, "best": 20}, "note": ""}, {"id": 10, "key": "almond", "zh": "杏仁", "en": "Almond", "location": "樹產物", "growth": null, "regrowth": null, "seasons": [], "contrib": {"wild": 6, "base": 8, "good": 10, "fine": 12, "best": 13}, "note": ""}, {"id": 11, "key": "avocado", "zh": "酪梨", "en": "Avocado", "location": "伊格羅克交換樹苗 (132)", "growth": 21, "regrowth": 6, "seasons": ["春", "秋"], "contrib": {"wild": 9, "base": 12, "good": 15, "fine": 17, "best": 20}, "note": ""}, {"id": 12, "key": "olive", "zh": "橄欖", "en": "Olive", "location": "草原／樹苗 132", "growth": 21, "regrowth": 6, "seasons": ["春", "夏"], "contrib": {"wild": 9, "base": 12, "good": 15, "fine": 17, "best": 20}, "note": ""}, {"id": 13, "key": "pine_cone", "zh": "松果", "en": "Pine Cone", "location": "森林／樹苗 58", "growth": 21, "regrowth": 2, "seasons": ["春", "夏"], "contrib": {"wild": 2, "base": 2, "good": 3, "fine": 3, "best": 4}, "note": ""}, {"id": 14, "key": "cacao_bean", "zh": "可可豆", "en": "Cacao Bean", "location": "樹香料", "growth": 20, "regrowth": 7, "seasons": ["夏", "秋"], "contrib": {"wild": null, "base": 24, "good": 29, "fine": 34, "best": 39}, "note": ""}, {"id": 15, "key": "vanilla_bean", "zh": "香草莢", "en": "Vanilla Bean", "location": "樹香料", "growth": 20, "regrowth": 7, "seasons": ["春", "夏"], "contrib": {"wild": null, "base": 16, "good": 20, "fine": 23, "best": 26}, "note": ""}, {"id": 16, "key": "coconut", "zh": "椰子", "en": "Coconut", "location": "樹產物", "growth": null, "regrowth": null, "seasons": [], "contrib": {"wild": 12, "base": 16, "good": 20, "fine": 23, "best": 26}, "note": "無「樹果」標籤，不可榨汁"}], "processors": [{"id": "composter", "zh": "堆肥桶", "en": "Composter", "mode": "passive", "stamina_cost": false, "capacity": 2, "unlock": "完成點子「堆肥（Composting）」", "recipes": [{"input": "任意收穫物 ×2", "output": "堆肥 (Compost) ×8", "time_hours": 24, "effect": "提高高品質作物機率"}, {"input": "任意收穫物 ×1 ＋ 動物糞便 ×1", "output": "堆肥 (Compost) ×8", "time_hours": 16, "effect": "提高高品質作物機率"}, {"input": "動物糞便 ×2", "output": "堆肥 (Compost) ×8", "time_hours": 8, "effect": "提高高品質作物機率"}, {"input": "任意羽毛 ×2", "output": "羽毛粉 (Feather Meal) ×8", "time_hours": 16, "effect": "小幅加快生長速度"}, {"input": "任意角 ×2", "output": "角粉 (Horn Meal) ×8", "time_hours": 16, "effect": "小幅提高產量機率"}, {"input": "骨頭 ×2", "output": "骨粉 (Powder Meal) ×8", "time_hours": 16, "effect": "土壤水分維持到隔天"}, {"input": "任意貝殼 ×2", "output": "骨粉 (Powder Meal) ×8", "time_hours": 16, "effect": "土壤水分維持到隔天"}, {"input": "骨頭 ×1 ＋ 任意貝殼 ×1", "output": "骨粉 (Powder Meal) ×8", "time_hours": 12, "effect": "土壤水分維持到隔天"}, {"input": "任意蘑菇 ×2", "output": "菌肥 (Myco) ×4", "time_hours": 16, "effect": "跨非生長季多收成最後一次"}, {"input": "任意廄肥 ×1 ＋ 任意收穫物 ×1", "output": "優質堆肥 (Quality Compost) ×8", "time_hours": 24, "effect": "提高高品質作物機率"}, {"input": "任意廄肥 ×1 ＋ 動物糞便 ×1", "output": "優質堆肥 (Quality Compost) ×8", "time_hours": 24, "effect": "提高高品質作物機率"}, {"input": "任意廄肥 ×1 ＋ 任意羽毛 ×1", "output": "優質羽毛粉 (Quality Feather Meal) ×8", "time_hours": 24, "effect": "加快生長速度"}, {"input": "任意廄肥 ×1 ＋ 任意角 ×1", "output": "優質角粉 (Quality Horn Meal) ×8", "time_hours": 24, "effect": "提高產量機率"}, {"input": "任意廄肥 ×1 ＋ 骨頭 ×1", "output": "優質骨粉 (Quality Powder Meal) ×8", "time_hours": 24, "effect": "土壤水分維持兩天"}, {"input": "任意廄肥 ×1 ＋ 任意貝殼 ×1", "output": "優質骨粉 (Quality Powder Meal) ×8", "time_hours": 24, "effect": "土壤水分維持兩天"}]}, {"id": "spindle_whorl", "zh": "紡錘", "en": "Spindle Whorl", "mode": "active", "stamina_cost": true, "stamina_value": 1, "capacity": 1, "unlock": "完成點子「紡錘（Spindle Whorl Idea）」", "recipes": [{"input": "任意毛皮 ×1", "output": "毛線 (Yarn)"}, {"input": "植物纖維 ×5", "output": "乾草捆 (Hay Bale)"}]}], "honey": [{"id": "wild_honey", "zh": "野蜜", "en": "Wild Honey", "crop": null, "contrib": {"base": 15, "good": null, "fine": null, "best": null}}, {"id": "beans_honey", "zh": "豆類蜂蜜", "en": "Beans Honey", "crop": "Beans", "contrib": {"base": 30, "good": 36, "fine": 42, "best": 48}}, {"id": "buckwheat_honey", "zh": "蕎麥蜂蜜", "en": "Buckwheat Honey", "crop": "Buckwheat", "contrib": {"base": 50, "good": 60, "fine": 70, "best": 80}}, {"id": "butternut_squash_honey", "zh": "奶油南瓜蜂蜜", "en": "Butternut Squash Honey", "crop": "Butternut Squash", "contrib": {"base": 66, "good": 80, "fine": 93, "best": 106}}, {"id": "eggplant_honey", "zh": "茄子蜂蜜", "en": "Eggplant Honey", "crop": "Eggplant", "contrib": {"base": 26, "good": 32, "fine": 37, "best": 42}}, {"id": "fennel_honey", "zh": "茴香蜂蜜", "en": "Fennel Honey", "crop": "Fennel", "contrib": {"base": 59, "good": 71, "fine": 83, "best": 95}}, {"id": "garbanzo_honey", "zh": "鷹嘴豆蜂蜜", "en": "Garbanzo Honey", "crop": "Garbanzo", "contrib": {"base": 31, "good": 38, "fine": 44, "best": 50}}, {"id": "pineapple_honey", "zh": "鳳梨蜂蜜", "en": "Pineapple Honey", "crop": "Pineapple", "contrib": {"base": 77, "good": 93, "fine": 108, "best": 124}}, {"id": "prickly_pear_honey", "zh": "仙人掌果蜂蜜", "en": "Prickly Pear Honey", "crop": "Prickly Pear", "contrib": {"base": 27, "good": 33, "fine": 38, "best": 44}}, {"id": "pumpkin_honey", "zh": "南瓜蜂蜜", "en": "Pumpkin Honey", "crop": "Pumpkin", "contrib": {"base": 70, "good": 84, "fine": 98, "best": 112}}, {"id": "sesame_honey", "zh": "芝麻蜂蜜", "en": "Sesame Honey", "crop": "Sesame", "contrib": {"base": 27, "good": 33, "fine": 38, "best": 44}}, {"id": "strawberry_honey", "zh": "草莓蜂蜜", "en": "Strawberry Honey", "crop": "Strawberry", "contrib": {"base": 26, "good": 32, "fine": 37, "best": 42}}, {"id": "sunflower_honey", "zh": "向日葵蜂蜜", "en": "Sunflower Honey", "crop": "Sunflower", "contrib": {"base": 48, "good": 58, "fine": 68, "best": 77}}, {"id": "sweet_potato_honey", "zh": "地瓜蜂蜜", "en": "Sweet Potato Honey", "crop": "Sweet Potato", "contrib": {"base": 52, "good": 63, "fine": 73, "best": 84}}, {"id": "tomato_honey", "zh": "番茄蜂蜜", "en": "Tomato Honey", "crop": "Tomato", "contrib": {"base": 27, "good": 33, "fine": 38, "best": 44}}, {"id": "winter_peas_honey", "zh": "冬豌豆蜂蜜", "en": "Winter Peas Honey", "crop": "Peas", "contrib": {"base": 25, "good": 30, "fine": 35, "best": 40}}, {"id": "grapes_honey", "zh": "葡萄蜂蜜", "en": "Grapes Honey", "crop": "Grapes", "contrib": {"base": 28, "good": 34, "fine": 39, "best": 45}}, {"id": "lentils_honey", "zh": "扁豆蜂蜜", "en": "Lentils Honey", "crop": "Lentils", "contrib": {"base": 29, "good": 35, "fine": 41, "best": 46}}], "exact_processing_tables": {"pickled_egg": [{"input": "Ostrich Egg", "output": "醃鴕鳥蛋", "base": 210, "good": 253, "fine": 294, "best": 336}, {"input": "Junglefowl Egg", "output": "醃原雞蛋", "base": 138, "good": 166, "fine": 194, "best": 221}, {"input": "Dodo Egg", "output": "醃渡渡鳥蛋", "base": 214, "good": 257, "fine": 300, "best": 343}, {"input": "Chicken Egg", "output": "醃雞蛋", "base": 230, "good": 276, "fine": 322, "best": 368}], "pickled_fish": [{"input": "Antenna", "base": 138}, {"input": "Archer", "base": 178}, {"input": "Belemnite", "base": 86}, {"input": "Bigeye", "base": 198}, {"input": "Birkenia", "base": 106}, {"input": "Bosirem", "base": 298}, {"input": "Cera", "base": 86}, {"input": "Chitons", "base": 198}, {"input": "Coccosteus", "base": 226}, {"input": "Cubomedusa", "base": 178}, {"input": "Cutlass", "base": 198}, {"input": "Fatfish", "base": 178}, {"input": "Gonny", "base": 366}, {"input": "Gyrodus", "base": 198}, {"input": "Haiko", "base": 198}, {"input": "Hammer", "base": 86}, {"input": "Highwind", "base": 450}, {"input": "Kabeza", "base": 178}, {"input": "Knifetooth", "base": 926}, {"input": "Lunas", "base": 198}, {"input": "Matter", "base": 926}, {"input": "Medusalion", "base": 1766}, {"input": "Mystique", "base": 398}, {"input": "Oysters", "base": 178}, {"input": "Peludo", "base": 298}, {"input": "Porcupine", "base": 106}, {"input": "Redeye", "base": 482}, {"input": "Rock", "base": 222}, {"input": "Ruscus", "base": 198}, {"input": "Serpente", "base": 926}, {"input": "Serrado", "base": 298}, {"input": "Shasto", "base": 198}, {"input": "Smallmouth", "base": 474}, {"input": "Sponge", "base": 118}, {"input": "Stargazer", "base": 398}, {"input": "Syll", "base": 198}, {"input": "Thunnus", "base": 138}, {"input": "Tiktak", "base": 178}, {"input": "Trident", "base": 178}, {"input": "Trilobite", "base": 366}, {"input": "Trumpet", "base": 550}, {"input": "Tuso", "base": 450}, {"input": "Wingy", "base": 210}, {"input": "Yark", "base": 1262}, {"input": "Zeus", "base": 926}], "lard": [{"input": "Red Meat", "output": "紅肉豬油", "base": 43, "good": 52, "fine": 61, "best": 69}, {"input": "White Meat", "output": "白肉豬油", "base": 22, "good": 27, "fine": 31, "best": 36}], "mayo": [{"input": "Junglefowl Egg", "output": "原雞蛋美乃滋", "base": 54, "good": 65, "fine": 76, "best": 87}, {"input": "Ostrich Egg", "output": "鴕鳥蛋美乃滋", "base": 90, "good": 109, "fine": 126, "best": 144}, {"input": "Dodo Egg", "output": "渡渡鳥蛋美乃滋", "base": 92, "good": 111, "fine": 129, "best": 148}, {"input": "Chicken Egg", "output": "雞蛋美乃滋", "base": 100, "good": 120, "fine": 140, "best": 160}], "fermented_grain": [{"input": "Amaranth", "wild": 36, "base": 45, "good": 54, "fine": 63, "best": 72}, {"input": "Buckwheat", "wild": 72, "base": 96, "good": 116, "fine": 135, "best": 154}, {"input": "Corn", "wild": 87, "base": 114, "good": 137, "fine": 160, "best": 183}, {"input": "Millet", "wild": 72, "base": 96, "good": 116, "fine": 135, "best": 154}, {"input": "Oats", "wild": 72, "base": 96, "good": 116, "fine": 135, "best": 154}, {"input": "Quinoa", "wild": 87, "base": 114, "good": 137, "fine": 160, "best": 183}, {"input": "Rice", "wild": 87, "base": 114, "good": 137, "fine": 160, "best": 183}, {"input": "Rye", "wild": 81, "base": 108, "good": 130, "fine": 152, "best": 173}, {"input": "Teff", "wild": 69, "base": 90, "good": 108, "fine": 126, "best": 144}, {"input": "Wheat", "wild": 69, "base": 90, "good": 108, "fine": 126, "best": 144}], "fermented_vegetable": [{"input": "Broccoli", "wild": 116, "base": 152, "good": 183, "fine": 213, "best": 244}, {"input": "Butternut Squash", "wild": 140, "base": 184, "good": 221, "fine": 258, "best": 295}, {"input": "Chile", "wild": 28, "base": 36, "good": 44, "fine": 51, "best": 58}, {"input": "Eggplant", "wild": 32, "base": 40, "good": 48, "fine": 56, "best": 64}, {"input": "Fennel", "wild": 120, "base": 160, "good": 192, "fine": 224, "best": 256}, {"input": "Kohlrabi", "wild": 92, "base": 120, "good": 144, "fine": 168, "best": 192}, {"input": "Pumpkin", "wild": 152, "base": 200, "good": 241, "fine": 280, "best": 320}, {"input": "Sea Kale", "wild": 96, "base": 128, "good": 154, "fine": 180, "best": 205}, {"input": "Tomato", "wild": 36, "base": 44, "good": 53, "fine": 62, "best": 71}, {"input": "Cabbage", "output": "德國酸菜 (Sauerkraut)", "wild": 104, "base": 136, "good": 164, "fine": 191, "best": 218}], "pickled_vegetable": [{"input": "Broccoli", "wild": 204, "base": 258, "good": 310, "fine": 362, "best": 413}, {"input": "Butternut Squash", "wild": 240, "base": 306, "good": 368, "fine": 429, "best": 490}, {"input": "Cabbage", "wild": 186, "base": 234, "good": 281, "fine": 328, "best": 375}, {"input": "Chile", "wild": 72, "base": 84, "good": 101, "fine": 118, "best": 135}, {"input": "Eggplant", "wild": 78, "base": 90, "good": 109, "fine": 126, "best": 144}, {"input": "Fennel", "wild": 210, "base": 270, "good": 324, "fine": 378, "best": 432}, {"input": "Kohlrabi", "wild": 168, "base": 210, "good": 253, "fine": 294, "best": 336}, {"input": "Lettuce", "wild": 156, "base": 198, "good": 238, "fine": 278, "best": 317}, {"input": "Pumpkin", "wild": 258, "base": 330, "good": 397, "fine": 462, "best": 528}, {"input": "Sea Kale", "wild": 174, "base": 222, "good": 267, "fine": 311, "best": 356}, {"input": "Tomato", "wild": 84, "base": 96, "good": 116, "fine": 135, "best": 154}, {"input": "Orange Bell Pepper", "wild": null, "base": 108, "good": 130, "fine": 152, "best": 173}, {"input": "Tromboncino Squash", "wild": null, "base": 384, "good": 461, "fine": 538, "best": 615}], "pickled_root": [{"input": "Beets", "wild": 174, "base": 222, "good": 267, "fine": 311, "best": 356}, {"input": "Carrot", "wild": 156, "base": 198, "good": 238, "fine": 278, "best": 317}, {"input": "Cassava", "wild": 174, "base": 222, "good": 267, "fine": 311, "best": 356}, {"input": "Garlic", "wild": 156, "base": 198, "good": 238, "fine": 278, "best": 317}, {"input": "Onion", "wild": 90, "base": 108, "good": 130, "fine": 152, "best": 173}, {"input": "Potato", "wild": 174, "base": 222, "good": 267, "fine": 311, "best": 356}, {"input": "Sweet Potato", "wild": 186, "base": 234, "good": 281, "fine": 328, "best": 375}], "pickled_meat": [{"input": "Beans Plant Meat", "wild": 94, "wild_good": 113, "base": 114, "good": 137, "fine": 160, "best": 183}, {"input": "Garbanzo Plant Meat", "wild": 102, "wild_good": 123, "base": 118, "good": 142, "fine": 166, "best": 189}, {"input": "Winter Peas Plant Meat", "wild": 70, "wild_good": 84, "base": 86, "good": 104, "fine": 121, "best": 138}, {"input": "Lentils Plant Meat", "wild": 90, "wild_good": 108, "base": 110, "good": 132, "fine": 154, "best": 176}, {"input": "Red Meat", "wild": null, "wild_good": null, "base": 178, "good": 214, "fine": 250, "best": 285}, {"input": "White Meat", "wild": null, "wild_good": null, "base": 106, "good": 128, "fine": 149, "best": 170}], "aged_wine": [{"input": "Alma Wine", "output": "陳年艾爾瑪酒", "wild": 133, "wild_good": 160, "base": 175, "good": 211, "fine": 245, "best": 280}, {"input": "Beets Wine", "output": "陳年甜菜酒", "wild": 420, "wild_good": 505, "base": 560, "good": 672, "fine": 784, "best": 896}, {"input": "Broccoli Wine", "output": "陳年花椰菜酒", "wild": 508, "wild_good": 610, "base": 665, "good": 799, "fine": 931, "best": 1064}, {"input": "Cabbage Wine", "output": "陳年高麗菜酒", "wild": 455, "wild_good": 546, "base": 595, "good": 714, "fine": 833, "best": 952}, {"input": "Carrot Wine", "output": "陳年胡蘿蔔酒", "wild": 368, "wild_good": 442, "base": 490, "good": 588, "fine": 686, "best": 784}, {"input": "Citron Wine", "output": "陳年枸櫞酒", "wild": 192, "wild_good": 231, "base": 262, "good": 315, "fine": 367, "best": 420}, {"input": "Fennel Wine", "output": "陳年茴香酒", "wild": 525, "wild_good": 630, "base": 700, "good": 841, "fine": 980, "best": 1120}, {"input": "Grape Wine", "output": "陳年葡萄酒", "wild": 368, "wild_good": 442, "base": null, "good": null, "fine": null, "best": null}, {"input": "Kohlrabi Wine", "output": "陳年甘藍酒", "wild": 402, "wild_good": 483, "base": 525, "good": 630, "fine": 735, "best": 840}, {"input": "Mango Wine", "output": "陳年芒果酒", "wild": 392, "wild_good": 471, "base": 525, "good": 630, "fine": 735, "best": 840}, {"input": "Pineapple Wine", "output": "陳年鳳梨酒", "wild": 735, "wild_good": 883, "base": 980, "good": 1176, "fine": 1372, "best": 1568}, {"input": "Pomegranate Wine", "output": "陳年石榴酒", "wild": 133, "wild_good": 160, "base": 175, "good": 211, "fine": 245, "best": 280}, {"input": "Prickly Pear Wine", "output": "陳年仙人掌果酒", "wild": 158, "wild_good": 190, "base": 192, "good": 231, "fine": 269, "best": 308}, {"input": "Sea Kale Wine", "output": "陳年海芥藍酒", "wild": 420, "wild_good": 505, "base": 560, "good": 672, "fine": 784, "best": 896}, {"input": "Strawberry Wine", "output": "陳年草莓酒", "wild": 140, "wild_good": 168, "base": 175, "good": 211, "fine": 245, "best": 280}, {"input": "Tomato Wine", "output": "陳年番茄酒", "wild": 158, "wild_good": 190, "base": 192, "good": 231, "fine": 269, "best": 308}], "juice": [{"input": "Alma", "wild": 15, "wild_good": 18, "base": 20, "good": 24, "fine": 28, "best": 32}, {"input": "Banana", "wild": null, "wild_good": null, "base": 60, "good": 66, "fine": 72, "best": 84}, {"input": "Beets", "wild": 48, "wild_good": 58, "base": 64, "good": 77, "fine": 90, "best": 103}, {"input": "Broccoli", "wild": 58, "wild_good": 70, "base": 76, "good": 92, "fine": 107, "best": 122}, {"input": "Cabbage", "wild": 52, "wild_good": 63, "base": 68, "good": 82, "fine": 96, "best": 109}, {"input": "Carrot", "wild": 42, "wild_good": 51, "base": 56, "good": 68, "fine": 79, "best": 90}, {"input": "Citron", "wild": 22, "wild_good": 27, "base": 30, "good": 36, "fine": 42, "best": 48}, {"input": "Fennel", "wild": 60, "wild_good": 72, "base": 80, "good": 96, "fine": 112, "best": 128}, {"input": "Grapes", "wild": 18, "wild_good": 22, "base": 24, "good": 29, "fine": 34, "best": 39}, {"input": "Kohlrabi", "wild": 46, "wild_good": 56, "base": 60, "good": 72, "fine": 84, "best": 96}, {"input": "Mango", "wild": 45, "wild_good": 54, "base": 60, "good": 72, "fine": 84, "best": 96}, {"input": "Pineapple", "wild": 84, "wild_good": 101, "base": 112, "good": 135, "fine": 157, "best": 180}, {"input": "Pomegranate", "wild": 15, "wild_good": 18, "base": 20, "good": 24, "fine": 28, "best": 32}, {"input": "Prickly Pear", "wild": 18, "wild_good": 22, "base": 22, "good": 27, "fine": 31, "best": 36}, {"input": "Sea Kale", "wild": 48, "wild_good": 58, "base": 64, "good": 77, "fine": 90, "best": 103}, {"input": "Strawberry", "wild": 16, "wild_good": 20, "base": 20, "good": 24, "fine": 28, "best": 32}, {"input": "Tomato", "wild": 18, "wild_good": 22, "base": 22, "good": 27, "fine": 31, "best": 36}], "wine": [{"input": "Alma Juice", "wild": 38, "wild_good": 46, "base": 50, "good": 60, "fine": 70, "best": 80}, {"input": "Banana Juice", "wild": null, "wild_good": null, "base": 150, "good": null, "fine": null, "best": null}, {"input": "Beets Juice", "wild": 120, "wild_good": 144, "base": 160, "good": 192, "fine": 224, "best": 256}, {"input": "Broccoli Juice", "wild": 145, "wild_good": 174, "base": 190, "good": 228, "fine": 266, "best": 304}, {"input": "Cabbage Juice", "wild": 130, "wild_good": 156, "base": 170, "good": 204, "fine": 238, "best": 272}, {"input": "Carrot Juice", "wild": 105, "wild_good": 126, "base": 140, "good": 168, "fine": 196, "best": 224}, {"input": "Citron Juice", "wild": 55, "wild_good": 66, "base": 75, "good": 90, "fine": 105, "best": 120}, {"input": "Fennel Juice", "wild": 150, "wild_good": 180, "base": 200, "good": 240, "fine": 280, "best": 320}, {"input": "Grapes Juice", "wild": 45, "wild_good": 54, "base": 60, "good": 72, "fine": 84, "best": 96}, {"input": "Kohlrabi Juice", "wild": 115, "wild_good": 138, "base": 150, "good": 180, "fine": 210, "best": 240}, {"input": "Mango Juice", "wild": 112, "wild_good": 135, "base": 150, "good": 180, "fine": 210, "best": 240}, {"input": "Pineapple Juice", "wild": 210, "wild_good": 252, "base": 280, "good": 336, "fine": 392, "best": 448}, {"input": "Pomegranate Juice", "wild": 38, "wild_good": 46, "base": 50, "good": 60, "fine": 70, "best": 80}, {"input": "Prickly Pear Juice", "wild": 45, "wild_good": 54, "base": 55, "good": 66, "fine": 77, "best": 88}, {"input": "Sea Kale Juice", "wild": 120, "wild_good": 144, "base": 160, "good": 192, "fine": 224, "best": 256}, {"input": "Strawberry Juice", "wild": 40, "wild_good": 48, "base": 50, "good": 60, "fine": 70, "best": 80}, {"input": "Tomato Juice", "wild": 45, "wild_good": 54, "base": 55, "good": 66, "fine": 77, "best": 88}], "mulled_wine": [{"input": "Alma Wine", "wild": 152, "wild_good": 183, "base": 200, "good": 241, "fine": 280, "best": 320}, {"input": "Beets Wine", "wild": 480, "wild_good": 576, "base": 640, "good": 768, "fine": 869, "best": 1024}, {"input": "Broccoli Wine", "wild": 580, "wild_good": 696, "base": 760, "good": 913, "fine": 1064, "best": 1216}, {"input": "Cabbage Wine", "wild": 520, "wild_good": 624, "base": 680, "good": 817, "fine": 952, "best": 1088}, {"input": "Carrot Wine", "wild": 420, "wild_good": 505, "base": 560, "good": 672, "fine": 784, "best": 896}, {"input": "Citron Wine", "wild": 220, "wild_good": 264, "base": 300, "good": 360, "fine": 420, "best": 480}, {"input": "Fennel Wine", "wild": 600, "wild_good": 720, "base": 900, "good": 961, "fine": 1120, "best": 1280}, {"input": "Kohlrabi Wine", "wild": 460, "wild_good": 552, "base": 600, "good": 720, "fine": 840, "best": 960}, {"input": "Grape Wine", "wild": 420, "wild_good": 505, "base": null, "good": null, "fine": null, "best": null}, {"input": "Mango Wine", "wild": 488, "wild_good": 538, "base": 600, "good": 720, "fine": 840, "best": 960}, {"input": "Pineapple Wine", "wild": 840, "wild_good": 1009, "base": 1120, "good": 1344, "fine": 1568, "best": 1792}, {"input": "Pomegranate Wine", "wild": 152, "wild_good": 183, "base": 200, "good": 241, "fine": 280, "best": 320}, {"input": "Prickly Pear Wine", "wild": 180, "wild_good": 217, "base": 220, "good": 264, "fine": 308, "best": 352}, {"input": "Sea Kale Wine", "wild": 480, "wild_good": 576, "base": 640, "good": 768, "fine": 896, "best": 1024}, {"input": "Strawberry Wine", "wild": 160, "wild_good": 192, "base": 200, "good": 240, "fine": 280, "best": 320}], "mead": [{"input": "Wild Honey", "base": 30, "good": null, "fine": null, "best": null}, {"input": "Beans Honey", "base": 60, "good": 72, "fine": 84, "best": 96}, {"input": "Buckwheat Honey", "base": 100, "good": 120, "fine": 140, "best": 160}, {"input": "Butternut Squash Honey", "base": 132, "good": 159, "fine": 185, "best": 212}, {"input": "Eggplant Honey", "base": 52, "good": 63, "fine": 73, "best": 84}, {"input": "Fennel Honey", "base": 118, "good": 142, "fine": 166, "best": 189}, {"input": "Garbanzo Honey", "base": 62, "good": 75, "fine": 87, "best": 100}, {"input": "Pineapple Honey", "base": 154, "good": 185, "fine": 216, "best": 247}, {"input": "Prickly Pear Honey", "base": 54, "good": 65, "fine": 76, "best": 87}, {"input": "Pumpkin Honey", "base": 140, "good": 168, "fine": 196, "best": 224}, {"input": "Sesame Honey", "base": 54, "good": 65, "fine": 76, "best": 87}, {"input": "Strawberry Honey", "base": 52, "good": 63, "fine": 73, "best": 84}, {"input": "Sunflower Honey", "base": 96, "good": 116, "fine": 135, "best": 154}, {"input": "Sweet Potato Honey", "base": 104, "good": 125, "fine": 146, "best": 167}, {"input": "Tomato Honey", "base": 54, "good": 65, "fine": 76, "best": 87}, {"input": "Winter Peas Honey", "base": 50, "good": 60, "fine": 70, "best": 80}, {"input": "Grapes Honey", "base": 56, "good": 67, "fine": 78, "best": 90}, {"input": "Lentils Honey", "base": 58, "good": 70, "fine": 81, "best": 93}], "jam": [{"input": "Alma", "wild": 96, "base": 128, "good": 154, "fine": 180, "best": 205}, {"input": "Banana", "wild": null, "base": 384, "good": 461, "fine": 538, "best": 615}, {"input": "Blackcurrant", "wild": null, "base": 256, "good": 308, "fine": 359, "best": 410}, {"input": "Cherry", "wild": null, "base": 384, "good": 461, "fine": 538, "best": 615}, {"input": "Citron", "wild": 144, "base": 192, "good": 231, "fine": 269, "best": 308}, {"input": "Fig", "wild": null, "base": 256, "good": 308, "fine": 359, "best": 410}, {"input": "Grapes", "wild": 144, "base": 192, "good": 231, "fine": 269, "best": 308}, {"input": "Mango", "wild": 288, "base": 384, "good": 461, "fine": 538, "best": 615}, {"input": "Pineapple", "wild": 672, "base": 896, "good": 1076, "fine": 1255, "best": 1434}, {"input": "Pomegranate", "wild": 96, "base": 128, "good": 154, "fine": 180, "best": 205}, {"input": "Prickly Pear", "wild": 144, "base": 176, "good": 212, "fine": 247, "best": 282}, {"input": "Strawberry", "wild": 128, "base": 160, "good": 192, "fine": 224, "best": 256}, {"input": "White Strawberry", "wild": null, "base": 208, "good": 250, "fine": 292, "best": 333}], "dried_fruit": [{"input": "Alma", "wild": 18, "base": 24, "good": 29, "fine": 34, "best": 39}, {"input": "Butternut Squash", "wild": 105, "base": 138, "good": 166, "fine": 194, "best": 221}, {"input": "Chile", "wild": 21, "base": 27, "good": 33, "fine": 38, "best": 44}, {"input": "Citron", "wild": 27, "base": 36, "good": 44, "fine": 51, "best": 58}, {"input": "Coconut", "wild": 36, "base": 48, "good": 58, "fine": 68, "best": 77}, {"input": "Date", "wild": 18, "base": 24, "good": 29, "fine": 34, "best": 39}, {"input": "Grapes (Raisins)", "wild": 27, "base": 36, "good": 44, "fine": 51, "best": 58}, {"input": "Mango", "wild": 54, "base": 72, "good": 87, "fine": 101, "best": 116}, {"input": "Pineapple", "wild": 126, "base": 168, "good": 202, "fine": 236, "best": 269}, {"input": "Pomegranate", "wild": 18, "base": 24, "good": 29, "fine": 34, "best": 39}, {"input": "Prickly Pear", "wild": 27, "base": 33, "good": 40, "fine": 47, "best": 53}, {"input": "Strawberry", "wild": 24, "base": 30, "good": 36, "fine": 42, "best": 48}, {"input": "Tomato (Sundried)", "wild": 27, "base": 33, "good": 40, "fine": 47, "best": 53}], "flour": [{"input": "Amaranth", "wild": 24, "wild_good": 29, "base": 30, "good": 36, "fine": 42, "best": 48}, {"input": "Buckwheat", "wild": 48, "wild_good": 58, "base": 64, "good": 77, "fine": 90, "best": 103}, {"input": "Corn", "wild": 58, "wild_good": 70, "base": 76, "good": 92, "fine": 107, "best": 122}, {"input": "Millet", "wild": 48, "wild_good": 58, "base": 64, "good": 77, "fine": 90, "best": 103}, {"input": "Oats", "wild": 48, "wild_good": 58, "base": 64, "good": 77, "fine": 90, "best": 103}, {"input": "Quinoa", "wild": 58, "wild_good": 70, "base": 76, "good": 92, "fine": 107, "best": 122}, {"input": "Teff", "wild": 46, "wild_good": 56, "base": 60, "good": 72, "fine": 84, "best": 96}, {"input": "Wheat", "wild": 46, "wild_good": 56, "base": 60, "good": 72, "fine": 84, "best": 96}, {"input": "Rice", "wild": 58, "wild_good": 70, "base": 76, "good": 92, "fine": 107, "best": 122}, {"input": "Rye", "wild": 54, "wild_good": 65, "base": 72, "good": 87, "fine": 101, "best": 116}], "oil": [{"input": "Avocado", "wild": 22, "wild_good": 27, "base": 30, "good": 36, "fine": 42, "best": 48}, {"input": "Olive", "wild": 22, "wild_good": 27, "base": 30, "good": 36, "fine": 42, "best": 48}, {"input": "Sesame", "wild": 18, "wild_good": 22, "base": 22, "good": 27, "fine": 31, "best": 36}, {"input": "Sunflower", "wild": 46, "wild_good": 56, "base": 60, "good": 72, "fine": 84, "best": 96}], "plant_meat": [{"input": "Beans", "wild": 16, "wild_good": 20, "base": 21, "good": 26, "fine": 30, "best": 34}, {"input": "Garbanzo", "wild": 18, "wild_good": 22, "base": 22, "good": 27, "fine": 31, "best": 36}, {"input": "Lentils", "wild": 15, "wild_good": 18, "base": 20, "good": 24, "fine": 28, "best": 32}, {"input": "Winter Peas", "wild": 10, "wild_good": 12, "base": 14, "good": 17, "fine": 20, "best": 23}], "beer": [{"input": "Fermented Amaranth", "output": "莧菜啤酒", "wild": 54, "base": 68, "good": 82, "fine": 96, "best": 109}, {"input": "Fermented Buckwheat", "output": "蕎麥啤酒", "wild": 108, "base": 144, "good": 173, "fine": 202, "best": 231}, {"input": "Fermented Corn", "output": "玉米啤酒", "wild": 130, "base": 171, "good": 206, "fine": 240, "best": 274}, {"input": "Fermented Millet", "output": "小米啤酒", "wild": 108, "base": 144, "good": 173, "fine": 202, "best": 231}, {"input": "Fermented Oats", "output": "燕麥啤酒", "wild": 108, "base": 144, "good": 173, "fine": 202, "best": 231}, {"input": "Fermented Quinoa", "output": "藜麥啤酒", "wild": 130, "base": 171, "good": 206, "fine": 240, "best": 274}, {"input": "Fermented Rice", "output": "米啤酒", "wild": 130, "base": 171, "good": 206, "fine": 240, "best": 274}, {"input": "Fermented Rye", "output": "黑麥啤酒", "wild": 122, "base": 162, "good": 195, "fine": 227, "best": 260}, {"input": "Fermented Teff", "output": "苔麩啤酒", "wild": 104, "base": 135, "good": 162, "fine": 189, "best": 216}, {"input": "Fermented Wheat", "output": "小麥啤酒", "wild": 104, "base": 135, "good": 162, "fine": 189, "best": 216}], "dried_meat": [{"input": "Beans Plant Meat", "wild": 26, "wild_good": 32, "base": 34, "good": 41, "fine": 48, "best": 55}, {"input": "Garbanzo Plant Meat", "wild": 29, "wild_good": 35, "base": 35, "good": 42, "fine": 49, "best": 56}, {"input": "Winter Peas Plant Meat", "wild": 16, "wild_good": 20, "base": 22, "good": 27, "fine": 31, "best": 36}, {"input": "Lentils Plant Meat", "wild": 24, "wild_good": 29, "base": 32, "good": 38, "fine": 45, "best": 51}, {"input": "Red Meat", "wild": null, "wild_good": null, "base": 59, "good": 71, "fine": 83, "best": 95}, {"input": "White Meat", "wild": null, "wild_good": null, "base": 30, "good": 36, "fine": 42, "best": 48}], "smoked_meat": [{"input": "Beans Plant Meat", "wild": 32, "wild_good": 39, "base": 42, "good": 51, "fine": 59, "best": 68}, {"input": "Garbanzo Plant Meat", "wild": 36, "wild_good": 44, "base": 44, "good": 53, "fine": 62, "best": 71}, {"input": "Winter Peas Plant Meat", "wild": 20, "wild_good": 24, "base": 28, "good": 34, "fine": 40, "best": 45}, {"input": "Lentils Plant Meat", "wild": 30, "wild_good": 36, "base": 40, "good": 48, "fine": 56, "best": 64}, {"input": "Red Meat", "wild": null, "wild_good": null, "base": 74, "good": 89, "fine": 104, "best": 119}, {"input": "White Meat", "wild": null, "wild_good": null, "base": 38, "good": 46, "fine": 54, "best": 61}]}, "images": {"cropIcons": {"amaranth": "https://rootsofpacha.wiki.gg/images/thumb/Amaranth.png/50px-Amaranth.png?2e35c9", "beans": "https://rootsofpacha.wiki.gg/images/thumb/Beans.png/50px-Beans.png?97b172", "beets": "https://rootsofpacha.wiki.gg/images/thumb/Beets.png/50px-Beets.png?b4c2fa", "black_sesame": "https://rootsofpacha.wiki.gg/images/thumb/Black_Sesame.png/50px-Black_Sesame.png?2af3de", "blue_corn": "https://rootsofpacha.wiki.gg/images/thumb/Blue_Corn.png/55px-Blue_Corn.png?23e368", "broccoli": "https://rootsofpacha.wiki.gg/images/thumb/Broccoli.png/52px-Broccoli.png?f5b29d", "buckwheat": "https://rootsofpacha.wiki.gg/images/thumb/Buckwheat.png/58px-Buckwheat.png?353bc3", "butternut_squash": "https://rootsofpacha.wiki.gg/images/thumb/Butternut_Squash.png/50px-Butternut_Squash.png?563f3a", "cabbage": "https://rootsofpacha.wiki.gg/images/thumb/Cabbage.png/50px-Cabbage.png?3a2727", "carrot": "https://rootsofpacha.wiki.gg/images/thumb/Carrot.png/45px-Carrot.png?74695c", "cassava": "https://rootsofpacha.wiki.gg/images/thumb/Cassava.png/58px-Cassava.png?1dbae9", "chile": "https://rootsofpacha.wiki.gg/images/thumb/Chile.png/48px-Chile.png?c0405d", "corn": "https://rootsofpacha.wiki.gg/images/thumb/Corn.png/55px-Corn.png?b68a63", "curly_kale": "https://rootsofpacha.wiki.gg/images/thumb/Curly_Kale.png/50px-Curly_Kale.png?cbba46", "eggplant": "https://rootsofpacha.wiki.gg/images/thumb/Eggplant.png/48px-Eggplant.png?59b25e", "fennel": "https://rootsofpacha.wiki.gg/images/thumb/Fennel.png/45px-Fennel.png?a9d51a", "garbanzo": "https://rootsofpacha.wiki.gg/images/thumb/Garbanzo.png/52px-Garbanzo.png?2528e1", "garlic": "https://rootsofpacha.wiki.gg/images/thumb/Garlic.png/55px-Garlic.png?37b2f1", "giant_leek": "https://rootsofpacha.wiki.gg/images/thumb/Giant_Leek.png/50px-Giant_Leek.png?51315d", "grapes": "https://rootsofpacha.wiki.gg/images/thumb/Grapes.png/42px-Grapes.png?26efc0", "kohlrabi": "https://rootsofpacha.wiki.gg/images/thumb/Kohlrabi.png/52px-Kohlrabi.png?b60e5f", "lentils": "https://rootsofpacha.wiki.gg/images/thumb/Lentils.png/64px-Lentils.png?d0723d", "lettuce": "https://rootsofpacha.wiki.gg/images/thumb/Lettuce.png/50px-Lettuce.png?f664b9", "millet": "https://rootsofpacha.wiki.gg/images/thumb/Millet.png/55px-Millet.png?60b32c", "oats": "https://rootsofpacha.wiki.gg/images/thumb/Oats.png/50px-Oats.png?7cb41d", "onion": "https://rootsofpacha.wiki.gg/images/thumb/Onion.png/50px-Onion.png?f127b8", "orange_bell_pepper": "https://rootsofpacha.wiki.gg/images/thumb/Orange_Bell_Pepper.png/50px-Orange_Bell_Pepper.png?896a31", "orange_carrot": "https://rootsofpacha.wiki.gg/images/thumb/Orange_Carrot.png/45px-Orange_Carrot.png?44cce6", "pineapple": "https://rootsofpacha.wiki.gg/images/thumb/Pineapple.png/50px-Pineapple.png?6fe387", "potato": "https://rootsofpacha.wiki.gg/images/thumb/Potato.png/50px-Potato.png?a9aaeb", "prickly_pear": "https://rootsofpacha.wiki.gg/images/thumb/Prickly_Pear.png/50px-Prickly_Pear.png?c5217a", "pumpkin": "https://rootsofpacha.wiki.gg/images/thumb/Pumpkin.png/50px-Pumpkin.png?6ded65", "purple_cauliflower": "https://rootsofpacha.wiki.gg/images/thumb/Purple_Cauliflower.png/52px-Purple_Cauliflower.png?2e3e38", "quinoa": "https://rootsofpacha.wiki.gg/images/thumb/Quinoa.png/50px-Quinoa.png?4d5e65", "rainbow_chard": "https://rootsofpacha.wiki.gg/images/thumb/Rainbow_Chard.png/50px-Rainbow_Chard.png?96a274", "red_cabbage": "https://rootsofpacha.wiki.gg/images/thumb/Red_Cabbage.png/50px-Red_Cabbage.png?8a9add", "rice": "https://rootsofpacha.wiki.gg/images/thumb/Rice.png/52px-Rice.png?cda29c", "rye": "https://rootsofpacha.wiki.gg/images/thumb/Rye.png/50px-Rye.png?1c8956", "sea_kale": "https://rootsofpacha.wiki.gg/images/thumb/Sea_Kale.png/50px-Sea_Kale.png?f6ac24", "sesame": "https://rootsofpacha.wiki.gg/images/thumb/Sesame.png/48px-Sesame.png?c4a085", "shallot": "https://rootsofpacha.wiki.gg/images/thumb/Shallot.png/52px-Shallot.png?879e83", "strawberry": "https://rootsofpacha.wiki.gg/images/thumb/Strawberry.png/50px-Strawberry.png?4b9877", "sunflower": "https://rootsofpacha.wiki.gg/images/thumb/Sunflower.png/50px-Sunflower.png?7bb556", "sweet_potato": "https://rootsofpacha.wiki.gg/images/thumb/Sweet_Potato.png/48px-Sweet_Potato.png?693aa2", "teff": "https://rootsofpacha.wiki.gg/images/thumb/Teff.png/39px-Teff.png?82b306", "tomato": "https://rootsofpacha.wiki.gg/images/thumb/Tomato.png/50px-Tomato.png?a1e306", "tromboncino_squash": "https://rootsofpacha.wiki.gg/images/thumb/Tromboncino_Squash.png/50px-Tromboncino_Squash.png?875173", "wheat": "https://rootsofpacha.wiki.gg/images/thumb/Wheat.png/45px-Wheat.png?532ce2", "peas": "https://rootsofpacha.wiki.gg/images/thumb/Winter_Peas.png/58px-Winter_Peas.png?92f4f5", "white_eggplant": "https://rootsofpacha.wiki.gg/images/thumb/White_Eggplant.png/50px-White_Eggplant.png?5ad7e4", "white_strawberry": "https://rootsofpacha.wiki.gg/images/thumb/White_Strawberry.png/50px-White_Strawberry.png?c867ee", "yellow_tomato": "https://rootsofpacha.wiki.gg/images/thumb/Yellow_Tomato.png/50px-Yellow_Tomato.png?34e112", "mango": "https://rootsofpacha.wiki.gg/images/Mango.png?89d4f7", "pomegranate": "https://rootsofpacha.wiki.gg/images/Pomegranate.png?ff8fe3", "date": "https://rootsofpacha.wiki.gg/images/Date.png?48961f", "alma": "https://rootsofpacha.wiki.gg/images/Alma.png?64e385", "citron": "https://rootsofpacha.wiki.gg/images/Citron.png?79f5bf", "almond": "https://rootsofpacha.wiki.gg/images/Almond.png?c7cb83", "avocado": "https://rootsofpacha.wiki.gg/images/Avocado.png?1b5e6e", "fig": "https://rootsofpacha.wiki.gg/images/Fig.png?78e74c", "blackcurrant": "https://rootsofpacha.wiki.gg/images/Blackcurrant.png?8ad657", "cherry": "https://rootsofpacha.wiki.gg/images/Cherry.png?b6aae1", "banana": "https://rootsofpacha.wiki.gg/images/Banana.png?7d8f32", "olive": "https://rootsofpacha.wiki.gg/images/Olive.png?13ee60", "pine_cone": "https://rootsofpacha.wiki.gg/images/Pine_Cone.png?ca8589", "cacao_bean": "https://rootsofpacha.wiki.gg/images/Cacao_Bean.png?de9766", "vanilla_bean": "https://rootsofpacha.wiki.gg/images/Vanilla_Bean.png?68aa9a", "coconut": "https://rootsofpacha.wiki.gg/images/Coconut.png?128f15"}, "categoryIcons": {"vegetable": "https://rootsofpacha.wiki.gg/images/Vegetable_L.png?db4eee", "grain": "https://rootsofpacha.wiki.gg/images/Grain_L.png?e62d72", "legume": "https://rootsofpacha.wiki.gg/images/Legume_L.png?f7c5ce", "root": "https://rootsofpacha.wiki.gg/images/Root_L.png?7821d0", "seed": "https://rootsofpacha.wiki.gg/images/Seed_L.png?8a5d45"}, "seedMaps": {"mango": "https://rootsofpacha.wiki.gg/images/Mango_Location.png?24a520&format=original", "amaranth": "https://rootsofpacha.wiki.gg/images/Amaranth_Location.png?9263f0", "beans": "https://rootsofpacha.wiki.gg/images/Beans_Location.png?dd97b8&format=original", "beets": "https://rootsofpacha.wiki.gg/images/Beets_Location.png?73779c=&format=original", "broccoli": "https://rootsofpacha.wiki.gg/images/Broccoli_Location.png", "buckwheat": "https://rootsofpacha.wiki.gg/images/Buckwheat_Location.png", "butternut_squash": "https://rootsofpacha.wiki.gg/images/Butternut_Squash_Location.png", "cabbage": "https://rootsofpacha.wiki.gg/images/Cabbage_Location.png", "carrot": "https://rootsofpacha.wiki.gg/images/Carrot_Location.png?fa4c3c=&format=original", "cassava": "https://rootsofpacha.wiki.gg/images/Cassava_Location.png", "chile": "https://rootsofpacha.wiki.gg/images/Chile_Location.png", "corn": "https://rootsofpacha.wiki.gg/images/Corn_Location.png?5eefbe=&format=original", "eggplant": "https://rootsofpacha.wiki.gg/images/Eggplant_Location.png?efd7ee=&format=original", "fennel": "https://rootsofpacha.wiki.gg/images/Fennel_Location.png?4e0368=&format=original", "garbanzo": "https://rootsofpacha.wiki.gg/images/Garbanzo_Location.png?cc19ed=&format=original", "garlic": "https://rootsofpacha.wiki.gg/images/Garlic_Location.png?80748c=&format=original", "grapes": "https://rootsofpacha.wiki.gg/images/Grapes_Location.png?38bd62=&format=original", "kohlrabi": "https://rootsofpacha.wiki.gg/images/Kohlrabi_Location.png?b47a80=&format=original", "lentils": "https://rootsofpacha.wiki.gg/images/Lentils_Location.png?e98356=&format=original", "lettuce": "https://rootsofpacha.wiki.gg/images/Lettuce_Location.png?55ded3=&format=original", "millet": "https://rootsofpacha.wiki.gg/images/Millet_Location.png?95f09e=&format=original", "oats": "https://rootsofpacha.wiki.gg/images/Oats_Location.png?5e095f=&format=original", "onion": "https://rootsofpacha.wiki.gg/images/Onion_Location.png?54ffd1=&format=original", "pineapple": "https://rootsofpacha.wiki.gg/images/Pineapple_Location.png?9fa622=&format=original", "potato": "https://rootsofpacha.wiki.gg/images/Potato_Location.png?c1792c=&format=original", "prickly_pear": "https://rootsofpacha.wiki.gg/images/Prickly_Pear_Location.png?5ebb32=&format=original", "pumpkin": "https://rootsofpacha.wiki.gg/images/Pumpkin_Location.png?505792=&format=original", "quinoa": "https://rootsofpacha.wiki.gg/images/Quinoa_Location.png?e1c9c0=&format=original", "sea_kale": "https://rootsofpacha.wiki.gg/images/Sea_Kale_Location.png?f432cb=&format=original", "sesame": "https://rootsofpacha.wiki.gg/images/Sesame_Location.png?19d9af=&format=original", "strawberry": "https://rootsofpacha.wiki.gg/images/Strawberry_Location.png?cf307a=&format=original", "sunflower": "https://rootsofpacha.wiki.gg/images/Sunflower_Location.png?621b53=&format=original", "sweet_potato": "https://rootsofpacha.wiki.gg/images/Sweet_Potato_Location.png?58066a=&format=original", "tomato": "https://rootsofpacha.wiki.gg/images/Tomato_Location.png?3bd883=&format=original", "wheat": "https://rootsofpacha.wiki.gg/images/Wheat_Location.png?73455d=&format=original", "peas": "https://rootsofpacha.wiki.gg/images/Winter_Peas_Location.png?7f8d4d=&format=original", "black_sesame": "https://rootsofpacha.wiki.gg/images/MoonCave_3.png?3f92ee=&format=original", "blue_corn": "https://rootsofpacha.wiki.gg/images/MoonCave_3.png?3f92ee=&format=original", "curly_kale": "https://rootsofpacha.wiki.gg/images/MoonCave_3.png?3f92ee=&format=original", "giant_leek": "https://rootsofpacha.wiki.gg/images/MoonCave_3.png?3f92ee=&format=original", "orange_bell_pepper": "https://rootsofpacha.wiki.gg/images/MoonCave_3.png?3f92ee=&format=original", "orange_carrot": "https://rootsofpacha.wiki.gg/images/MoonCave_3.png?3f92ee=&format=original", "purple_cauliflower": "https://rootsofpacha.wiki.gg/images/MoonCave_3.png?3f92ee=&format=original", "rainbow_chard": "https://rootsofpacha.wiki.gg/images/MoonCave_3.png?3f92ee=&format=original", "red_cabbage": "https://rootsofpacha.wiki.gg/images/MoonCave_3.png?3f92ee=&format=original", "shallot": "https://rootsofpacha.wiki.gg/images/MoonCave_3.png?3f92ee=&format=original", "tromboncino_squash": "https://rootsofpacha.wiki.gg/images/MoonCave_3.png?3f92ee=&format=original", "white_eggplant": "https://rootsofpacha.wiki.gg/images/MoonCave_3.png?3f92ee=&format=original", "white_strawberry": "https://rootsofpacha.wiki.gg/images/MoonCave_3.png?3f92ee=&format=original", "yellow_tomato": "https://rootsofpacha.wiki.gg/images/MoonCave_3.png?3f92ee=&format=original"}, "stageImages": {"lentils": {"seed": "https://rootsofpacha.wiki.gg/images/thumb/Lentils_Stage_0.png/70px-Lentils_Stage_0.png?16c58f", "wild1": "https://rootsofpacha.wiki.gg/images/thumb/Wild_Lentils_Stage_1.png/70px-Wild_Lentils_Stage_1.png?212241", "wild2": "https://rootsofpacha.wiki.gg/images/thumb/Wild_Lentils_Stage_2.png/70px-Wild_Lentils_Stage_2.png?864fcb", "wild3": "https://rootsofpacha.wiki.gg/images/thumb/Wild_Lentils_Stage_3.png/70px-Wild_Lentils_Stage_3.png?acc748", "wild4": "https://rootsofpacha.wiki.gg/images/thumb/Wild_Lentils_Stage_4.png/70px-Wild_Lentils_Stage_4.png?1d0995", "dom1": "https://rootsofpacha.wiki.gg/images/thumb/Lentils_Stage_1.png/70px-Lentils_Stage_1.png?1b5ecf", "dom2": "https://rootsofpacha.wiki.gg/images/thumb/Lentils_Stage_2.png/70px-Lentils_Stage_2.png?ff72c8", "dom3": "https://rootsofpacha.wiki.gg/images/thumb/Lentils_Stage_3.png/70px-Lentils_Stage_3.png?aa2e74", "dom4": "https://rootsofpacha.wiki.gg/images/thumb/Lentils_Stage_4.png/70px-Lentils_Stage_4.png?d515ed"}, "lettuce": {"seed": "https://rootsofpacha.wiki.gg/images/Lettuce_Stage_0.png?1b64c5=&format=original", "wild1": "https://rootsofpacha.wiki.gg/images/Wild_Lettuce_Stage_1.png?26cd58=&format=original", "wild2": "https://rootsofpacha.wiki.gg/images/Wild_Lettuce_Stage_2.png?717e2c=&format=original", "wild3": "https://rootsofpacha.wiki.gg/images/Wild_Lettuce_Stage_3.png?bb973a=&format=original", "wild4": "https://rootsofpacha.wiki.gg/images/Wild_Lettuce_Stage_4.png?6f477e=&format=original", "dom1": "https://rootsofpacha.wiki.gg/images/Lettuce_Stage_1.png?7aa206=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Lettuce_Stage_2.png?90f467=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Lettuce_Stage_3.png?1ff498=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Lettuce_Stage_4.png?9d915c=&format=original"}, "millet": {"seed": "https://rootsofpacha.wiki.gg/images/Millet_Stage_0.png?b675a1=&format=original", "wild1": "https://rootsofpacha.wiki.gg/images/Wild_Millet_Stage_1.png?6dc9ad=&format=original", "wild2": "https://rootsofpacha.wiki.gg/images/Wild_Millet_Stage_2.png?96e869=&format=original", "wild3": "https://rootsofpacha.wiki.gg/images/Wild_Millet_Stage_3.png?dcbb49=&format=original", "wild4": "https://rootsofpacha.wiki.gg/images/Wild_Millet_Stage_4.png?146329=&format=original", "dom1": "https://rootsofpacha.wiki.gg/images/Millet_Stage_1.png?e47329=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Millet_Stage_2.png?ff32db=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Millet_Stage_3.png?ffcb6c=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Millet_Stage_4.png?64aba1=&format=original"}, "oats": {"seed": "https://rootsofpacha.wiki.gg/images/Oats_Stage_0.png?dd3b27=&format=original", "wild1": "https://rootsofpacha.wiki.gg/images/Wild_Oats_Stage_1.png?9ce2b3=&format=original", "wild2": "https://rootsofpacha.wiki.gg/images/Wild_Oats_Stage_2.png?5112f8=&format=original", "wild3": "https://rootsofpacha.wiki.gg/images/Wild_Oats_Stage_3.png?99e52b=&format=original", "wild4": "https://rootsofpacha.wiki.gg/images/Wild_Oats_Stage_4.png?701899=&format=original", "dom1": "https://rootsofpacha.wiki.gg/images/Oats_Stage_1.png?2b8d7e=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Oats_Stage_2.png?7bb536=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Oats_Stage_3.png?77f2d5=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Oats_Stage_4.png?a2bb42=&format=original"}, "onion": {"seed": "https://rootsofpacha.wiki.gg/images/Onion_Stage_0.png?6dc51a=&format=original", "wild1": "https://rootsofpacha.wiki.gg/images/Wild_Onion_Stage_1.png?d654f9=&format=original", "wild2": "https://rootsofpacha.wiki.gg/images/Wild_Onion_Stage_2.png?9d4721=&format=original", "wild3": "https://rootsofpacha.wiki.gg/images/Wild_Onion_Stage_3.png?a992ba=&format=original", "wild4": "https://rootsofpacha.wiki.gg/images/Wild_Onion_Stage_4.png?6523cc=&format=original", "dom1": "https://rootsofpacha.wiki.gg/images/Onion_Stage_1.png?a0f72d=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Onion_Stage_2.png?304faf=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Onion_Stage_3.png?a823f2=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Onion_Stage_4.png?394849=&format=original"}, "orange_bell_pepper": {"seed": "https://rootsofpacha.wiki.gg/images/Orange_Bell_Pepper_Stage_0.png?347dfb=&format=original", "wild1": "", "wild2": "", "wild3": "", "wild4": "", "dom1": "https://rootsofpacha.wiki.gg/images/Orange_Bell_Pepper_Stage_1.png?e48aa4=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Orange_Bell_Pepper_Stage_2.png?1b4041=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Orange_Bell_Pepper_Stage_3.png?99607f=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Orange_Bell_Pepper_Stage_4.png?1bc976=&format=original"}, "orange_carrot": {"seed": "https://rootsofpacha.wiki.gg/images/Orange_Carrot_Stage_0.png?7e2512=&format=original", "wild1": "", "wild2": "", "wild3": "", "wild4": "", "dom1": "https://rootsofpacha.wiki.gg/images/Orange_Carrot_Stage_1.png?363f4c=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Orange_Carrot_Stage_2.png?ac88fd=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Orange_Carrot_Stage_3.png?93a64d=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Orange_Carrot_Stage_4.png?3a7f6c=&format=original"}, "pineapple": {"seed": "https://rootsofpacha.wiki.gg/images/Pineapple_Stage_0.png?6c0bb5=&format=original", "wild1": "https://rootsofpacha.wiki.gg/images/Wild_Pineapple_Stage_1.png?4f6565=&format=original", "wild2": "https://rootsofpacha.wiki.gg/images/Wild_Pineapple_Stage_2.png?624017=&format=original", "wild3": "https://rootsofpacha.wiki.gg/images/Wild_Pineapple_Stage_3.png?ac833f=&format=original", "wild4": "https://rootsofpacha.wiki.gg/images/Wild_Pineapple_Stage_4.png?c6f401=&format=original", "dom1": "https://rootsofpacha.wiki.gg/images/Pineapple_Stage_1.png?d500a7=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Pineapple_Stage_2.png?270c0a=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Pineapple_Stage_3.png?3d3df6=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Pineapple_Stage_4.png?ae93d5=&format=original"}, "potato": {"seed": "https://rootsofpacha.wiki.gg/images/Potato_Stage_0.png?960716=&format=original", "wild1": "https://rootsofpacha.wiki.gg/images/Wild_Potato_Stage_1.png?286a25=&format=original", "wild2": "https://rootsofpacha.wiki.gg/images/Wild_Potato_Stage_2.png?854fb8=&format=original", "wild3": "https://rootsofpacha.wiki.gg/images/Wild_Potato_Stage_3.png?264c21=&format=original", "wild4": "https://rootsofpacha.wiki.gg/images/Wild_Potato_Stage_4.png?7db1d3=&format=original", "dom1": "https://rootsofpacha.wiki.gg/images/Potato_Stage_1.png?61e816=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Potato_Stage_2.png?bec69b=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Potato_Stage_3.png?8d7cc3=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Potato_Stage_4.png?b5a5da=&format=original"}, "kohlrabi": {"seed": "https://rootsofpacha.wiki.gg/images/Kohlrabi_Stage_0.png?dfffd6=&format=original", "wild1": "https://rootsofpacha.wiki.gg/images/Wild_Kohlrabi_Stage_1.png?d6dbea=&format=original", "wild2": "https://rootsofpacha.wiki.gg/images/Wild_Kohlrabi_Stage_2.png?f2907e=&format=original", "wild3": "https://rootsofpacha.wiki.gg/images/Wild_Kohlrabi_Stage_3.png?cbbc70=&format=original", "wild4": "https://rootsofpacha.wiki.gg/images/Wild_Kohlrabi_Stage_4.png?1ea829=&format=original", "dom1": "https://rootsofpacha.wiki.gg/images/Kohlrabi_Stage_1.png?1c2ddf=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Kohlrabi_Stage_2.png?18cf06=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Kohlrabi_Stage_3.png?e06be3=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Kohlrabi_Stage_4.png?f25782=&format=original"}, "prickly_pear": {"seed": "https://rootsofpacha.wiki.gg/images/Prickly_Pear_Stage_0.png?cbe6f6=&format=original", "wild1": "https://rootsofpacha.wiki.gg/images/Wild_Prickly_Pear_Stage_1.png?fa7450=&format=original", "wild2": "https://rootsofpacha.wiki.gg/images/Wild_Prickly_Pear_Stage_2.png?557429=&format=original", "wild3": "https://rootsofpacha.wiki.gg/images/Wild_Prickly_Pear_Stage_3.png?593913=&format=original", "wild4": "https://rootsofpacha.wiki.gg/images/Wild_Prickly_Pear_Stage_4.png?3ddd7e=&format=original", "dom1": "https://rootsofpacha.wiki.gg/images/Prickly_Pear_Stage_1.png?6ee996=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Prickly_Pear_Stage_2.png?f03337=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Prickly_Pear_Stage_3.png?a04a87=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Prickly_Pear_Stage_4.png?582538=&format=original"}, "teff": {"seed": "https://rootsofpacha.wiki.gg/images/Teff_Stage_0.png?b415be=&format=original", "wild1": "https://rootsofpacha.wiki.gg/images/Wild_Teff_Stage_1.png?6108e9=&format=original", "wild2": "https://rootsofpacha.wiki.gg/images/Wild_Teff_Stage_2.png?d9b9e5=&format=original", "wild3": "https://rootsofpacha.wiki.gg/images/Wild_Teff_Stage_3.png?f5fb4b=&format=original", "wild4": "https://rootsofpacha.wiki.gg/images/Wild_Teff_Stage_4.png?9e2510=&format=original", "dom1": "https://rootsofpacha.wiki.gg/images/Teff_Stage_1.png?bb85a5=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Teff_Stage_2.png?9cda92=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Teff_Stage_3.png?7a4fc5=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Teff_Stage_4.png?c70558=&format=original"}, "black_sesame": {"seed": "https://rootsofpacha.wiki.gg/images/Black_Sesame_Stage_0.png", "wild1": "", "wild2": "", "wild3": "", "wild4": "", "dom1": "https://rootsofpacha.wiki.gg/images/Black_Sesame_Stage_1.png?d49585", "dom2": "https://rootsofpacha.wiki.gg/images/Black_Sesame_Stage_2.png?536002=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Black_Sesame_Stage_3.png?e74032=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Black_Sesame_Stage_4.png?cca83f=&format=original"}, "sesame": {"seed": "https://rootsofpacha.wiki.gg/images/Sesame_Stage_0.png?7ddf8c=&format=original", "wild1": "https://rootsofpacha.wiki.gg/images/Wild_Sesame_Stage_1.png?696909=&format=original", "wild2": "https://rootsofpacha.wiki.gg/images/Wild_Sesame_Stage_2.png?9f3055=&format=original", "wild3": "https://rootsofpacha.wiki.gg/images/Wild_Sesame_Stage_3.png?758eaa=&format=original", "wild4": "https://rootsofpacha.wiki.gg/images/Wild_Sesame_Stage_4.png?5403d8=&format=original", "dom1": "https://rootsofpacha.wiki.gg/images/Sesame_Stage_1.png?a1be2a=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Sesame_Stage_2.png?3658c3=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Sesame_Stage_3.png?c5f76d=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Sesame_Stage_4.png?44dbca=&format=original"}, "sunflower": {"seed": "https://rootsofpacha.wiki.gg/images/Sunflower_Stage_0.png?517f0a=&format=original", "wild1": "https://rootsofpacha.wiki.gg/images/Wild_Sunflower_Stage_1.png?166742=&format=original", "wild2": "https://rootsofpacha.wiki.gg/images/Wild_Sunflower_Stage_2.png?8063fc=&format=original", "wild3": "https://rootsofpacha.wiki.gg/images/Wild_Sunflower_Stage_3.png?41ae0c=&format=original", "wild4": "https://rootsofpacha.wiki.gg/images/Wild_Sunflower_Stage_4.png?7f2858=&format=original", "dom1": "https://rootsofpacha.wiki.gg/images/Sunflower_Stage_1.png?af1b0a=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Sunflower_Stage_2.png?7d5dcb=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Sunflower_Stage_3.png?e782da=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Sunflower_Stage_4.png?824f43=&format=original"}, "beans": {"seed": "https://rootsofpacha.wiki.gg/images/Beans_Stage_0.png?700fed=&format=original", "wild1": "https://rootsofpacha.wiki.gg/images/Wild_Beans_Stage_1.png?52a2e1=&format=original", "wild2": "https://rootsofpacha.wiki.gg/images/Wild_Beans_Stage_2.png?125c62=&format=original", "wild3": "https://rootsofpacha.wiki.gg/images/Wild_Beans_Stage_3.png?8e029a=&format=original", "wild4": "https://rootsofpacha.wiki.gg/images/Wild_Beans_Stage_4.png?f2c547=&format=original", "dom1": "https://rootsofpacha.wiki.gg/images/Beans_Stage_1.png?c4f491=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Beans_Stage_2.png?3515ed=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Beans_Stage_3.png?df597c=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Beans_Stage_4.png?53d250=&format=original"}, "garbanzo": {"seed": "https://rootsofpacha.wiki.gg/images/Garbanzo_Stage_0.png?27fac6=&format=original", "wild1": "https://rootsofpacha.wiki.gg/images/Wild_Garbanzo_Stage_1.png?23a51c=&format=original", "wild2": "https://rootsofpacha.wiki.gg/images/Wild_Garbanzo_Stage_2.png?796f97=&format=original", "wild3": "https://rootsofpacha.wiki.gg/images/Wild_Garbanzo_Stage_3.png?4d5274=&format=original", "wild4": "https://rootsofpacha.wiki.gg/images/Wild_Garbanzo_Stage_4.png?f42151=&format=original", "dom1": "https://rootsofpacha.wiki.gg/images/Garbanzo_Stage_1.png?42e44f=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Garbanzo_Stage_2.png?ac47a4=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Garbanzo_Stage_3.png?8f2a0b=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Garbanzo_Stage_4.png?a76de4=&format=original"}, "peas": {"seed": "https://rootsofpacha.wiki.gg/images/Winter_Peas_Stage_0.png?8ef7eb=&format=original", "wild1": "https://rootsofpacha.wiki.gg/images/Wild_Winter_Peas_Stage_1.png?d01624=&format=original", "wild2": "https://rootsofpacha.wiki.gg/images/Wild_Winter_Peas_Stage_2.png?351fb1=&format=original", "wild3": "https://rootsofpacha.wiki.gg/images/Wild_Winter_Peas_Stage_3.png?cc6313=&format=original", "wild4": "https://rootsofpacha.wiki.gg/images/Wild_Winter_Peas_Stage_4.png?1142b6=&format=original", "dom1": "https://rootsofpacha.wiki.gg/images/Winter_Peas_Stage_1.png?4dd28b=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Winter_Peas_Stage_2.png?e08c42=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Winter_Peas_Stage_3.png?75fc6f=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Winter_Peas_Stage_4.png?c3aa85=&format=original"}, "strawberry": {"seed": "https://rootsofpacha.wiki.gg/images/Strawberry_Stage_0.png?d79e15=&format=original", "wild1": "https://rootsofpacha.wiki.gg/images/Wild_Strawberry_Stage_1.png?85ad3a=&format=original", "wild2": "https://rootsofpacha.wiki.gg/images/Wild_Strawberry_Stage_2.png?f0e11b=&format=original", "wild3": "https://rootsofpacha.wiki.gg/images/Wild_Strawberry_Stage_3.png?e93034=&format=original", "wild4": "https://rootsofpacha.wiki.gg/images/Wild_Strawberry_Stage_4.png?538246=&format=original", "dom1": "https://rootsofpacha.wiki.gg/images/Strawberry_Stage_1.png?f3b3bf=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Strawberry_Stage_2.png?5354c2=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Strawberry_Stage_3.png?43bf3c=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Strawberry_Stage_4.png?7eadd8=&format=original"}, "white_strawberry": {"seed": "https://rootsofpacha.wiki.gg/images/White_Strawberry_Stage_0.png?3e1d34=&format=original", "wild1": "", "wild2": "", "wild3": "", "wild4": "", "dom1": "https://rootsofpacha.wiki.gg/images/White_Strawberry_Stage_1.png?a20b00=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/White_Strawberry_Stage_2.png?b5c1fe=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/White_Strawberry_Stage_3.png?bb638b=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/White_Strawberry_Stage_4.png?a80feb=&format=original"}, "grapes": {"seed": "https://rootsofpacha.wiki.gg/images/Grapes_Stage_0.png?5f2d29=&format=original", "wild1": "https://rootsofpacha.wiki.gg/images/Wild_Grapes_Stage_1.png?7eb53e=&format=original", "wild2": "https://rootsofpacha.wiki.gg/images/Wild_Grapes_Stage_2.png?5773c5=&format=original", "wild3": "https://rootsofpacha.wiki.gg/images/Wild_Grapes_Stage_3.png?75f544=&format=original", "wild4": "https://rootsofpacha.wiki.gg/images/Wild_Grapes_Stage_4.png?9d6aea=&format=original", "dom1": "https://rootsofpacha.wiki.gg/images/Grapes_Stage_1.png?e6a147=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Grapes_Stage_2.png?91c25a=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Grapes_Stage_3.png?ce7255=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Grapes_Stage_4.png?f97513=&format=original"}, "amaranth": {"seed": "https://rootsofpacha.wiki.gg/images/Amaranth_Stage_0.png?5830d5=&format=original", "wild1": "https://rootsofpacha.wiki.gg/images/Wild_Amaranth_Stage_1.png?17d518=&format=original", "wild2": "https://rootsofpacha.wiki.gg/images/Wild_Amaranth_Stage_2.png?e8feb8=&format=original", "wild3": "https://rootsofpacha.wiki.gg/images/Wild_Amaranth_Stage_3.png?501fe3=&format=original", "wild4": "https://rootsofpacha.wiki.gg/images/Wild_Amaranth_Stage_4.png?25b05b=&format=original", "dom1": "https://rootsofpacha.wiki.gg/images/Amaranth_Stage_1.png?5a7af3=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Amaranth_Stage_2.png?a76a77=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Amaranth_Stage_3.png?180ab9=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Amaranth_Stage_4.png?8885af=&format=original"}, "blue_corn": {"seed": "https://rootsofpacha.wiki.gg/images/Blue_Corn_Stage_0.png?66eb9f=&format=original", "wild1": "", "wild2": "", "wild3": "", "wild4": "", "dom1": "https://rootsofpacha.wiki.gg/images/Blue_Corn_Stage_1.png?54167c=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Blue_Corn_Stage_2.png?8dac86=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Blue_Corn_Stage_3.png?6920aa=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Blue_Corn_Stage_4.png?c5e0e7=&format=original"}, "buckwheat": {"seed": "https://rootsofpacha.wiki.gg/images/Buckwheat_Stage_0.png?68c237=&format=original", "wild1": "https://rootsofpacha.wiki.gg/images/Wild_Buckwheat_Stage_1.png?2974ea=&format=original", "wild2": "https://rootsofpacha.wiki.gg/images/Wild_Buckwheat_Stage_2.png?92c80d=&format=original", "wild3": "https://rootsofpacha.wiki.gg/images/Wild_Buckwheat_Stage_3.png?c2b8ce=&format=original", "wild4": "https://rootsofpacha.wiki.gg/images/Wild_Buckwheat_Stage_4.png?3cd3d7=&format=original", "dom1": "https://rootsofpacha.wiki.gg/images/Buckwheat_Stage_1.png?70bd57=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Buckwheat_Stage_2.png?5b2e55=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Buckwheat_Stage_3.png?5d832b=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Buckwheat_Stage_4.png?a58ba7=&format=original"}, "corn": {"seed": "https://rootsofpacha.wiki.gg/images/Corn_Stage_0.png?bbddc3=&format=original", "wild1": "https://rootsofpacha.wiki.gg/images/Wild_Corn_Stage_1.png?3d70a9=&format=original", "wild2": "https://rootsofpacha.wiki.gg/images/Wild_Corn_Stage_2.png?922d30=&format=original", "wild3": "https://rootsofpacha.wiki.gg/images/Wild_Corn_Stage_3.png?1cda5d=&format=original", "wild4": "https://rootsofpacha.wiki.gg/images/Wild_Corn_Stage_4.png?a8e9d7=&format=original", "dom1": "https://rootsofpacha.wiki.gg/images/Corn_Stage_1.png?cd9083=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Corn_Stage_2.png?2f4f55=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Corn_Stage_3.png?1d73a8=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Corn_Stage_4.png?cd513b=&format=original"}, "quinoa": {"seed": "https://rootsofpacha.wiki.gg/images/Quinoa_Stage_0.png?8c0490=&format=original", "wild1": "https://rootsofpacha.wiki.gg/images/Wild_Quinoa_Stage_1.png?2d4b75=&format=original", "wild2": "https://rootsofpacha.wiki.gg/images/Wild_Quinoa_Stage_2.png?8a99a4=&format=original", "wild3": "https://rootsofpacha.wiki.gg/images/Wild_Quinoa_Stage_3.png?4cadb8=&format=original", "wild4": "https://rootsofpacha.wiki.gg/images/Wild_Quinoa_Stage_4.png?c99d35=&format=original", "dom1": "https://rootsofpacha.wiki.gg/images/Quinoa_Stage_1.png?762269=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Quinoa_Stage_2.png?738087=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Quinoa_Stage_3.png?614f90=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Quinoa_Stage_4.png?da19e7=&format=original"}, "wheat": {"seed": "https://rootsofpacha.wiki.gg/images/Wheat_Stage_0.png?ea0b4a=&format=original", "wild1": "https://rootsofpacha.wiki.gg/images/Wild_Wheat_Stage_1.png?539652=&format=original", "wild2": "https://rootsofpacha.wiki.gg/images/Wild_Wheat_Stage_2.png?c90c98=&format=original", "wild3": "https://rootsofpacha.wiki.gg/images/Wild_Wheat_Stage_3.png?7c931d=&format=original", "wild4": "https://rootsofpacha.wiki.gg/images/Wild_Wheat_Stage_4.png?764e75=&format=original", "dom1": "https://rootsofpacha.wiki.gg/images/Wheat_Stage_1.png?5a04a1=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Wheat_Stage_2.png?366179=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Wheat_Stage_3.png?9a0471=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Wheat_Stage_4.png?e2739c=&format=original"}, "beets": {"seed": "https://rootsofpacha.wiki.gg/images/Beets_Stage_0.png?43e9b4=&format=original", "wild1": "https://rootsofpacha.wiki.gg/images/Wild_Beets_Stage_1.png?6af20b=&format=original", "wild2": "https://rootsofpacha.wiki.gg/images/Wild_Beets_Stage_2.png?22e74c=&format=original", "wild3": "https://rootsofpacha.wiki.gg/images/Wild_Beets_Stage_3.png?e98aaf=&format=original", "wild4": "https://rootsofpacha.wiki.gg/images/Wild_Beets_Stage_4.png?b0ddfb=&format=original", "dom1": "https://rootsofpacha.wiki.gg/images/Beets_Stage_1.png?ba3e8d=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Beets_Stage_2.png?7246b5=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Beets_Stage_3.png?5731a3=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Beets_Stage_4.png?161b8f=&format=original"}, "carrot": {"seed": "https://rootsofpacha.wiki.gg/images/Carrot_Stage_0.png?b44d9d=&format=original", "wild1": "https://rootsofpacha.wiki.gg/images/Wild_Carrot_Stage_1.png?5247ca=&format=original", "wild2": "https://rootsofpacha.wiki.gg/images/Wild_Carrot_Stage_2.png?d0b5ac=&format=original", "wild3": "https://rootsofpacha.wiki.gg/images/Wild_Carrot_Stage_3.png?ef6b97=&format=original", "wild4": "https://rootsofpacha.wiki.gg/images/Wild_Carrot_Stage_4.png?d82b9b=&format=original", "dom1": "https://rootsofpacha.wiki.gg/images/Carrot_Stage_1.png?713d6b=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Carrot_Stage_2.png?b87ca8=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Carrot_Stage_3.png?192f41=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Carrot_Stage_4.png?aed90e=&format=original"}, "cassava": {"seed": "https://rootsofpacha.wiki.gg/images/Cassava_Stage_0.png?736f10=&format=original", "wild1": "https://rootsofpacha.wiki.gg/images/Wild_Cassava_Stage_1.png?c33c7b=&format=original", "wild2": "https://rootsofpacha.wiki.gg/images/Wild_Cassava_Stage_2.png?93a495=&format=original", "wild3": "https://rootsofpacha.wiki.gg/images/Wild_Cassava_Stage_3.png?eade17=&format=original", "wild4": "https://rootsofpacha.wiki.gg/images/Wild_Cassava_Stage_4.png?d50e01=&format=original", "dom1": "https://rootsofpacha.wiki.gg/images/Cassava_Stage_1.png?bf9575=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Cassava_Stage_2.png?1e53e8=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Cassava_Stage_3.png?a7b50a=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Cassava_Stage_4.png?f57e9a=&format=original"}, "garlic": {"seed": "https://rootsofpacha.wiki.gg/images/Garlic_Stage_0.png?560ea7=&format=original", "wild1": "https://rootsofpacha.wiki.gg/images/Wild_Garlic_Stage_1.png?d2bc5e=&format=original", "wild2": "https://rootsofpacha.wiki.gg/images/Wild_Garlic_Stage_2.png?311817=&format=original", "wild3": "https://rootsofpacha.wiki.gg/images/Wild_Garlic_Stage_3.png?c0a295=&format=original", "wild4": "https://rootsofpacha.wiki.gg/images/Wild_Garlic_Stage_4.png?60aa5f=&format=original", "dom1": "https://rootsofpacha.wiki.gg/images/Garlic_Stage_1.png?495c19=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Garlic_Stage_2.png?db4731=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Garlic_Stage_3.png?e69933=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Garlic_Stage_4.png?cdfe75=&format=original"}, "sweet_potato": {"seed": "https://rootsofpacha.wiki.gg/images/Sweet_Potato_Stage_0.png?5e75bb=&format=original", "wild1": "https://rootsofpacha.wiki.gg/images/Wild_Sweet_Potato_Stage_1.png?2c9fbc=&format=original", "wild2": "https://rootsofpacha.wiki.gg/images/Wild_Sweet_Potato_Stage_2.png?1195af=&format=original", "wild3": "https://rootsofpacha.wiki.gg/images/Wild_Sweet_Potato_Stage_3.png?6673a0=&format=original", "wild4": "https://rootsofpacha.wiki.gg/images/Wild_Sweet_Potato_Stage_4.png?ad7060=&format=original", "dom1": "https://rootsofpacha.wiki.gg/images/Sweet_Potato_Stage_1.png?3a5f9d=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Sweet_Potato_Stage_2.png?2be801=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Sweet_Potato_Stage_3.png?a72f68=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Sweet_Potato_Stage_4.png?82ee40=&format=original"}, "giant_leek": {"seed": "https://rootsofpacha.wiki.gg/images/Giant_Leek_Stage_0.png?3c19cb=&format=original", "wild1": "", "wild2": "", "wild3": "", "wild4": "", "dom1": "https://rootsofpacha.wiki.gg/images/Giant_Leek_Stage_1.png?c99c32=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Giant_Leek_Stage_2.png?dce1b4=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Giant_Leek_Stage_3.png?23a4f9=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Giant_Leek_Stage_4.png?33f4d6=&format=original"}, "rainbow_chard": {"seed": "https://rootsofpacha.wiki.gg/images/Rainbow_Chard_Stage_0.png?b90439=&format=original", "wild1": "", "wild2": "", "wild3": "", "wild4": "", "dom1": "https://rootsofpacha.wiki.gg/images/Rainbow_Chard_Stage_1.png?1a3c97=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Rainbow_Chard_Stage_2.png?3af6f5=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Rainbow_Chard_Stage_3.png?256bb2=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Rainbow_Chard_Stage_4.png?f69753=&format=original"}, "shallot": {"seed": "https://rootsofpacha.wiki.gg/images/Shallot_Stage_0.png?c32434=&format=original", "wild1": "", "wild2": "", "wild3": "", "wild4": "", "dom1": "https://rootsofpacha.wiki.gg/images/Shallot_Stage_1.png?8d6541=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Shallot_Stage_2.png?93faad=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Shallot_Stage_3.png?232cfc=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Shallot_Stage_4.png?4be7dd=&format=original"}, "broccoli": {"seed": "https://rootsofpacha.wiki.gg/images/Broccoli_Stage_0.png?dbb31a=&format=original", "wild1": "https://rootsofpacha.wiki.gg/images/Wild_Broccoli_Stage_1.png?aecffe=&format=original", "wild2": "https://rootsofpacha.wiki.gg/images/Wild_Broccoli_Stage_2.png?4cbae9=&format=original", "wild3": "https://rootsofpacha.wiki.gg/images/Wild_Broccoli_Stage_3.png?1e0c5e=&format=original", "wild4": "https://rootsofpacha.wiki.gg/images/Wild_Broccoli_Stage_4.png?aad61e=&format=original", "dom1": "https://rootsofpacha.wiki.gg/images/Broccoli_Stage_1.png?bc7961=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Broccoli_Stage_2.png?eddd98=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Broccoli_Stage_3.png?7d5336=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Broccoli_Stage_4.png?beb920=&format=original"}, "butternut_squash": {"seed": "https://rootsofpacha.wiki.gg/images/Butternut_Squash_Stage_0.png?67a5d6=&format=original", "wild1": "https://rootsofpacha.wiki.gg/images/Wild_Butternut_Squash_Stage_1.png?91e786=&format=original", "wild2": "https://rootsofpacha.wiki.gg/images/Wild_Butternut_Squash_Stage_2.png?e6b85a=&format=original", "wild3": "https://rootsofpacha.wiki.gg/images/Wild_Butternut_Squash_Stage_3.png?2aadb5=&format=original", "wild4": "https://rootsofpacha.wiki.gg/images/Wild_Butternut_Squash_Stage_4.png?6e10f8=&format=original", "dom1": "https://rootsofpacha.wiki.gg/images/Butternut_Squash_Stage_1.png?9ac219=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Butternut_Squash_Stage_2.png?bcdd9d=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Butternut_Squash_Stage_3.png?d309bd=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Butternut_Squash_Stage_4.png?9b6dfd=&format=original"}, "cabbage": {"seed": "https://rootsofpacha.wiki.gg/images/Cabbage_Stage_0.png?bb27e8=&format=original", "wild1": "https://rootsofpacha.wiki.gg/images/Wild_Cabbage_Stage_1.png?70031c=&format=original", "wild2": "https://rootsofpacha.wiki.gg/images/Wild_Cabbage_Stage_2.png?79a167=&format=original", "wild3": "https://rootsofpacha.wiki.gg/images/Wild_Cabbage_Stage_3.png?102d5d=&format=original", "wild4": "https://rootsofpacha.wiki.gg/images/Wild_Cabbage_Stage_4.png?79a2e4=&format=original", "dom1": "https://rootsofpacha.wiki.gg/images/Cabbage_Stage_1.png?d3c38a=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Cabbage_Stage_2.png?81c065=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Cabbage_Stage_3.png?d733a5=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Cabbage_Stage_4.png?304a34=&format=original"}, "chile": {"seed": "https://rootsofpacha.wiki.gg/images/Chile_Stage_0.png?7ba606=&format=original", "wild1": "https://rootsofpacha.wiki.gg/images/Wild_Chile_Stage_1.png?dfbc3c=&format=original", "wild2": "https://rootsofpacha.wiki.gg/images/Wild_Chile_Stage_2.png?b1f920=&format=original", "wild3": "https://rootsofpacha.wiki.gg/images/Wild_Chile_Stage_3.png?c88ef4=&format=original", "wild4": "https://rootsofpacha.wiki.gg/images/Wild_Chile_Stage_4.png?eefe49=&format=original", "dom1": "https://rootsofpacha.wiki.gg/images/Chile_Stage_1.png?9ad67e=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Chile_Stage_2.png?44ed8e=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Chile_Stage_3.png?d57063=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Chile_Stage_4.png?d431c2=&format=original"}, "curly_kale": {"seed": "https://rootsofpacha.wiki.gg/images/Curly_Kale_Stage_0.png?95f937=&format=original", "wild1": "", "wild2": "", "wild3": "", "wild4": "", "dom1": "https://rootsofpacha.wiki.gg/images/Curly_Kale_Stage_1.png?22952b=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Curly_Kale_Stage_2.png?92b391=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Curly_Kale_Stage_3.png?521468=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Curly_Kale_Stage_4.png?dc712c=&format=original"}, "eggplant": {"seed": "https://rootsofpacha.wiki.gg/images/Eggplant_Stage_0.png?82d552=&format=original", "wild1": "https://rootsofpacha.wiki.gg/images/Wild_Eggplant_Stage_1.png?9de7d0=&format=original", "wild2": "https://rootsofpacha.wiki.gg/images/Wild_Eggplant_Stage_2.png?bf117a=&format=original", "wild3": "https://rootsofpacha.wiki.gg/images/Wild_Eggplant_Stage_3.png?fd2f91=&format=original", "wild4": "https://rootsofpacha.wiki.gg/images/Wild_Eggplant_Stage_4.png?feee88=&format=original", "dom1": "https://rootsofpacha.wiki.gg/images/Eggplant_Stage_1.png?689ec3=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Eggplant_Stage_2.png?a2f0fb=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Eggplant_Stage_3.png?9c45e4=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Eggplant_Stage_4.png?93929f=&format=original"}, "fennel": {"seed": "https://rootsofpacha.wiki.gg/images/Fennel_Stage_0.png?20becb=&format=original", "wild1": "https://rootsofpacha.wiki.gg/images/Wild_Fennel_Stage_1.png?b3af9c=&format=original", "wild2": "https://rootsofpacha.wiki.gg/images/Wild_Fennel_Stage_2.png?3bee63=&format=original", "wild3": "https://rootsofpacha.wiki.gg/images/Wild_Fennel_Stage_3.png?e84a5a=&format=original", "wild4": "https://rootsofpacha.wiki.gg/images/Wild_Fennel_Stage_4.png?4a4ba8=&format=original", "dom1": "https://rootsofpacha.wiki.gg/images/Fennel_Stage_1.png?9217bf=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Fennel_Stage_2.png?43f6f8=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Fennel_Stage_3.png?180d12=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Fennel_Stage_4.png?52cdc5=&format=original"}, "pumpkin": {"seed": "https://rootsofpacha.wiki.gg/images/Pumpkin_Stage_0.png?e4c5aa=&format=original", "wild1": "https://rootsofpacha.wiki.gg/images/Wild_Pumpkin_Stage_1.png?4ebf0d=&format=original", "wild2": "https://rootsofpacha.wiki.gg/images/Wild_Pumpkin_Stage_2.png?809864=&format=original", "wild3": "https://rootsofpacha.wiki.gg/images/Wild_Pumpkin_Stage_3.png?e908f5=&format=original", "wild4": "https://rootsofpacha.wiki.gg/images/Wild_Pumpkin_Stage_4.png?ebd0e0=&format=original", "dom1": "https://rootsofpacha.wiki.gg/images/Pumpkin_Stage_1.png?932482=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Pumpkin_Stage_2.png?436ca8=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Pumpkin_Stage_3.png?18b3d0=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Pumpkin_Stage_4.png?922624=&format=original"}, "purple_cauliflower": {"seed": "https://rootsofpacha.wiki.gg/images/Purple_Cauliflower_Stage_0.png?a6bada=&format=original", "wild1": "", "wild2": "", "wild3": "", "wild4": "", "dom1": "https://rootsofpacha.wiki.gg/images/Purple_Cauliflower_Stage_1.png?4be108=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Purple_Cauliflower_Stage_2.png?7bc50e=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Purple_Cauliflower_Stage_3.png?9f01e5=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Purple_Cauliflower_Stage_4.png?672901=&format=original"}, "red_cabbage": {"seed": "https://rootsofpacha.wiki.gg/images/Red_Cabbage_Stage_0.png?5d538d=&format=original", "wild1": "", "wild2": "", "wild3": "", "wild4": "", "dom1": "https://rootsofpacha.wiki.gg/images/Red_Cabbage_Stage_1.png?93b822=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Red_Cabbage_Stage_2.png?12181b=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Red_Cabbage_Stage_3.png?be1b0b=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Red_Cabbage_Stage_4.png?906deb=&format=original"}, "sea_kale": {"seed": "https://rootsofpacha.wiki.gg/images/Sea_Kale_Stage_0.png?727b8f=&format=original", "wild1": "https://rootsofpacha.wiki.gg/images/Wild_Sea_Kale_Stage_1.png?c5f9b1=&format=original", "wild2": "https://rootsofpacha.wiki.gg/images/Wild_Sea_Kale_Stage_2.png?160b6a=&format=original", "wild3": "https://rootsofpacha.wiki.gg/images/Wild_Sea_Kale_Stage_3.png?aed678=&format=original", "wild4": "https://rootsofpacha.wiki.gg/images/Wild_Sea_Kale_Stage_4.png?76c8a8=&format=original", "dom1": "https://rootsofpacha.wiki.gg/images/Sea_Kale_Stage_1.png?9efa03=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Sea_Kale_Stage_2.png?35ba27=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Sea_Kale_Stage_3.png?bf5790=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Sea_Kale_Stage_4.png?cf14fb=&format=original"}, "tomato": {"seed": "https://rootsofpacha.wiki.gg/images/Tomato_Stage_0.png?afdc59=&format=original", "wild1": "https://rootsofpacha.wiki.gg/images/Wild_Tomato_Stage_1.png?9bf007=&format=original", "wild2": "https://rootsofpacha.wiki.gg/images/Wild_Tomato_Stage_2.png?aa8117=&format=original", "wild3": "https://rootsofpacha.wiki.gg/images/Wild_Tomato_Stage_3.png?24a3bb=&format=original", "wild4": "https://rootsofpacha.wiki.gg/images/Wild_Tomato_Stage_4.png?a02c69=&format=original", "dom1": "https://rootsofpacha.wiki.gg/images/Tomato_Stage_1.png?890567=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Tomato_Stage_2.png?2cdcf1=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Tomato_Stage_3.png?1689a0=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Tomato_Stage_4.png?42e261=&format=original"}, "tromboncino_squash": {"seed": "https://rootsofpacha.wiki.gg/images/Tromboncino_Squash_Stage_0.png?48aebd=&format=original", "wild1": "", "wild2": "", "wild3": "", "wild4": "", "dom1": "https://rootsofpacha.wiki.gg/images/Tromboncino_Squash_Stage_1.png?bdfbc8=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Tromboncino_Squash_Stage_2.png?6d6326=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Tromboncino_Squash_Stage_3.png?da46b2=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Tromboncino_Squash_Stage_4.png?38d937=&format=original"}, "white_eggplant": {"seed": "https://rootsofpacha.wiki.gg/images/White_Eggplant_Stage_0.png?3c061e=&format=original", "wild1": "", "wild2": "", "wild3": "", "wild4": "", "dom1": "https://rootsofpacha.wiki.gg/images/White_Eggplant_Stage_1.png?4427ee=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/White_Eggplant_Stage_2.png?6ebf41=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/White_Eggplant_Stage_3.png?6c1881=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/White_Eggplant_Stage_4.png?b8a2a1=&format=original"}, "yellow_tomato": {"seed": "https://rootsofpacha.wiki.gg/images/Yellow_Tomato_Stage_0.png?65525a=&format=original", "wild1": "", "wild2": "", "wild3": "", "wild4": "", "dom1": "https://rootsofpacha.wiki.gg/images/Yellow_Tomato_Stage_1.png?9300bf=&format=original", "dom2": "https://rootsofpacha.wiki.gg/images/Yellow_Tomato_Stage_2.png?f005b8=&format=original", "dom3": "https://rootsofpacha.wiki.gg/images/Yellow_Tomato_Stage_3.png?d81239=&format=original", "dom4": "https://rootsofpacha.wiki.gg/images/Yellow_Tomato_Stage_4.png?880e30=&format=original"}}, "deviceIcons": {"brewer": "https://rootsofpacha.wiki.gg/images/thumb/Brewer.png/45px-Brewer.png?b00aec", "vinegar_fermenter": "https://rootsofpacha.wiki.gg/images/thumb/Vinegar_Fermenter.png/50px-Vinegar_Fermenter.png?ca67b0", "press": "https://rootsofpacha.wiki.gg/images/thumb/Press.png/34px-Press.png?3ae807", "smoker": "https://rootsofpacha.wiki.gg/images/thumb/Smoker.png/50px-Smoker.png?e7110f", "cheese_cloth": "https://rootsofpacha.wiki.gg/images/thumb/Cheese_Cloth.png/50px-Cheese_Cloth.png?f16aa5", "solar_dryer": "https://rootsofpacha.wiki.gg/images/thumb/Solar_Dryer.png/50px-Solar_Dryer.png?23f7eb", "pickler": "https://rootsofpacha.wiki.gg/images/thumb/Pickler.png/24px-Pickler.png?c3df47", "mortar_and_pestle": "https://rootsofpacha.wiki.gg/images/thumb/Mortar_and_Pestle.png/50px-Mortar_and_Pestle.png?a5853d", "cask": "https://rootsofpacha.wiki.gg/images/thumb/Cask.png/43px-Cask.png?c66b50", "fermenter": "https://rootsofpacha.wiki.gg/images/thumb/Fermenter.png/52px-Fermenter.png?fdc16b", "spindle_whorl": "https://rootsofpacha.wiki.gg/images/thumb/Spindle_Whorl.png/41px-Spindle_Whorl.png?f669a0", "jam_maker": "https://rootsofpacha.wiki.gg/images/thumb/Jam_Maker.png/41px-Jam_Maker.png?565220", "soap_maker": "https://rootsofpacha.wiki.gg/images/thumb/Soap_Maker.png/29px-Soap_Maker.png?2389a7", "composter": "https://rootsofpacha.wiki.gg/images/thumb/Composter.png/41px-Composter.png?4a7410", "bee_hive": "https://rootsofpacha.wiki.gg/images/Bee_Hive.png?405d2e"}, "productTypes": {"beer": "https://rootsofpacha.wiki.gg/images/thumb/Beer_L.png/36px-Beer_L.png?54c606", "wine": "https://rootsofpacha.wiki.gg/images/thumb/Wine_L.png/36px-Wine_L.png?e6bf47", "aged_wine": "https://rootsofpacha.wiki.gg/images/thumb/Aged_Wine_L.png/36px-Aged_Wine_L.png?c3bc12", "mulled_wine": "https://rootsofpacha.wiki.gg/images/thumb/Mulled_Wine_L.png/36px-Mulled_Wine_L.png?7bfd28", "cheese": "https://rootsofpacha.wiki.gg/images/thumb/Cheese_L.png/36px-Cheese_L.png?e5bd95", "aged_cheese": "https://rootsofpacha.wiki.gg/images/thumb/Aged_Cheese_L.png/36px-Aged_Cheese_L.png?33b24e", "herb_cheese": "https://rootsofpacha.wiki.gg/images/thumb/Herb_Cheese_L.png/36px-Herb_Cheese_L.png?98451d", "mushroom_cheese": "https://rootsofpacha.wiki.gg/images/thumb/Mushroom_Cheese_L.png/36px-Mushroom_Cheese_L.png?ff2348", "fermented_fish": "https://rootsofpacha.wiki.gg/images/thumb/Fermented_Fish_L.png/36px-Fermented_Fish_L.png?63b2e6", "fermented_vegetable": "https://rootsofpacha.wiki.gg/images/thumb/Fermented_Vegetable_L.png/36px-Fermented_Vegetable_L.png?b27caa", "sour_cream": "https://rootsofpacha.wiki.gg/images/thumb/Sour_Cream_L.png/36px-Sour_Cream_L.png?2fd642", "fermented_grain": "https://rootsofpacha.wiki.gg/images/thumb/Fermented_Grain_L.png/36px-Fermented_Grain_L.png?7c07dd", "jam": "https://rootsofpacha.wiki.gg/images/thumb/Jam_L.png/36px-Jam_L.png?83fe40", "flour": "https://rootsofpacha.wiki.gg/images/thumb/Flour_L.png/36px-Flour_L.png?2b2c7e", "butter": "https://rootsofpacha.wiki.gg/images/thumb/Butter_L.png/36px-Butter_L.png?56c4e4", "mayo": "https://rootsofpacha.wiki.gg/images/thumb/Mayo_L.png/36px-Mayo_L.png?99122c", "lard": "https://rootsofpacha.wiki.gg/images/thumb/Lard_L.png/36px-Lard_L.png?e1c9de", "plant_meat": "https://rootsofpacha.wiki.gg/images/thumb/Plant_Meat_L.png/36px-Plant_Meat_L.png?3e4137", "pickled_vegetable": "https://rootsofpacha.wiki.gg/images/thumb/Pickled_Vegetable_L.png/36px-Pickled_Vegetable_L.png?37f0f7", "pickled_root": "https://rootsofpacha.wiki.gg/images/thumb/Pickled_Root_L.png/36px-Pickled_Root_L.png?6fd496", "pickled_meat": "https://rootsofpacha.wiki.gg/images/thumb/Pickled_Meat_L.png/36px-Pickled_Meat_L.png?8e4025", "pickled_fish": "https://rootsofpacha.wiki.gg/images/thumb/Pickled_Fish_L.png/36px-Pickled_Fish_L.png?980e39", "pickled_egg": "https://rootsofpacha.wiki.gg/images/thumb/Pickled_Egg_L.png/36px-Pickled_Egg_L.png?f200e9", "juice": "https://rootsofpacha.wiki.gg/images/thumb/Juice_L.png/36px-Juice_L.png?4dd656"}, "itemIcons": {"石榴汁": "https://rootsofpacha.wiki.gg/images/thumb/Pomegranate_Juice.png/41px-Pomegranate_Juice.png?486d16", "酪梨油": "https://rootsofpacha.wiki.gg/images/thumb/Oil.png/50px-Oil.png?ab3d56", "橄欖油": "https://rootsofpacha.wiki.gg/images/thumb/Olive_Oil.png/50px-Olive_Oil.png?83e764", "椰奶乳酪": "https://rootsofpacha.wiki.gg/images/thumb/Cheese.png/55px-Cheese.png?78992e", "陳年椰奶乳酪": "https://rootsofpacha.wiki.gg/images/thumb/Aged_Cheese.png/50px-Aged_Cheese.png?199afe", "椰奶香草乳酪": "https://rootsofpacha.wiki.gg/images/thumb/Herb_Cheese.png/58px-Herb_Cheese.png?e2cf30", "蘑菇椰奶乳酪": "https://rootsofpacha.wiki.gg/images/thumb/Mushroom_Cheese.png/58px-Mushroom_Cheese.png?52f13e", "枸櫞乾": "https://rootsofpacha.wiki.gg/images/thumb/Dried_Fruit.png/58px-Dried_Fruit.png?284c66", "枸櫞汁": "https://rootsofpacha.wiki.gg/images/thumb/Juice.png/41px-Juice.png?1badcf", "枸櫞酒": "https://rootsofpacha.wiki.gg/images/thumb/Wine.png/34px-Wine.png?56794f", "枸櫞醋": "https://rootsofpacha.wiki.gg/images/thumb/Vinegar.png/45px-Vinegar.png?37da3c", "陳年枸櫞酒": "https://rootsofpacha.wiki.gg/images/thumb/Aged_Wine.png/34px-Aged_Wine.png?8047c1", "枸櫞熱紅酒": "https://rootsofpacha.wiki.gg/images/thumb/Mulled_Wine.png/34px-Mulled_Wine.png?ffe972", "枸櫞果醬": "https://rootsofpacha.wiki.gg/images/thumb/Jam.png/34px-Jam.png?894b8d", "石榴乾": "https://rootsofpacha.wiki.gg/images/thumb/Dried_Fruit.png/58px-Dried_Fruit.png?284c66", "石榴酒": "https://rootsofpacha.wiki.gg/images/thumb/Wine.png/34px-Wine.png?56794f", "石榴醋": "https://rootsofpacha.wiki.gg/images/thumb/Vinegar.png/45px-Vinegar.png?37da3c", "陳年石榴酒": "https://rootsofpacha.wiki.gg/images/thumb/Aged_Wine.png/34px-Aged_Wine.png?8047c1", "石榴熱紅酒": "https://rootsofpacha.wiki.gg/images/thumb/Mulled_Wine.png/34px-Mulled_Wine.png?ffe972", "石榴果醬": "https://rootsofpacha.wiki.gg/images/thumb/Jam.png/34px-Jam.png?894b8d", "奈果乾": "https://rootsofpacha.wiki.gg/images/thumb/Dried_Fruit.png/58px-Dried_Fruit.png?284c66", "奈果汁": "https://rootsofpacha.wiki.gg/images/thumb/Juice.png/41px-Juice.png?1badcf", "奈果酒": "https://rootsofpacha.wiki.gg/images/thumb/Wine.png/34px-Wine.png?56794f", "奈果醋": "https://rootsofpacha.wiki.gg/images/thumb/Vinegar.png/45px-Vinegar.png?37da3c", "陳年奈果酒": "https://rootsofpacha.wiki.gg/images/thumb/Aged_Wine.png/34px-Aged_Wine.png?8047c1", "奈果熱紅酒": "https://rootsofpacha.wiki.gg/images/thumb/Mulled_Wine.png/34px-Mulled_Wine.png?ffe972", "奈果醬": "https://rootsofpacha.wiki.gg/images/thumb/Jam.png/34px-Jam.png?894b8d", "棗乾": "https://rootsofpacha.wiki.gg/images/thumb/Dried_Fruit.png/58px-Dried_Fruit.png?284c66"}}};
-
-    const allCrops = [
-      ...DATA.general_crops.map(c => ({ ...c, isTree: false })),
-      ...DATA.tree_products.map(t => ({ ...t, category: '樹果', isTree: true }))
-    ];
-
-    const tables = DATA.exact_processing_tables || {};
-    const imgs = DATA.images || {};
-
-    function val(v) {
-      return (v === null || v === undefined || v === '') ? '—' : v;
-    }
-
-    function normName(s) {
-      return String(s || '')
-        .toLowerCase()
-        .replace(/\(raisins\)|\(sundried\)|plant meat/gi, '')
-        .replace(/\b(juice|wine|honey|aged|mulled|fermented|pickled|dried)\b/gi, '')
-        .replace(/[^a-z0-9]/g, '');
-    }
-
-    function lookupTable(tableName, cropEn, quality) {
-      const arr = tables[tableName] || [];
-      const target = normName(cropEn);
-      for (const row of arr) {
-        const key = normName(row.input);
-        if (key === target || (target === 'grapes' && key === 'grape') || (target === 'peas' && key === 'winterpeas')) {
-          return row[quality] ?? null;
-        }
-      }
-      return null;
-    }
-
-    function getCropIcon(key) {
-      return (imgs.cropIcons && imgs.cropIcons[key]) || '';
-    }
-
-    function getDeviceIcon(key) {
-      return (imgs.deviceIcons && imgs.deviceIcons[key]) || '';
-    }
-
-    // State
-    let currentSeason = 'ALL';
-    let currentCat = 'ALL';
-    let searchQuery = '';
-
-    // Tabs
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-        btn.classList.add('active');
-        document.getElementById('tab-' + btn.dataset.tab).classList.remove('hidden');
-      });
-    });
-
-    // Filters
-    document.querySelectorAll('#seasonFilters .pill').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#seasonFilters .pill').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentSeason = btn.dataset.season;
-        renderCrops();
-        renderMatrix();
-      });
-    });
-
-    document.querySelectorAll('#catFilters .pill').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#catFilters .pill').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentCat = btn.dataset.cat;
-        renderCrops();
-        renderMatrix();
-      });
-    });
-
-    document.getElementById('globalSearch').addEventListener('input', e => {
-      searchQuery = e.target.value.trim().toLowerCase();
-      renderCrops();
-      renderMatrix();
-      renderFish();
-    });
-
-    document.getElementById('matrixQuality').addEventListener('change', renderMatrix);
-
-    function filterCrops() {
-      return allCrops.filter(c => {
-        if (currentSeason !== 'ALL' && !(c.seasons || []).includes(currentSeason)) return false;
-        if (currentCat !== 'ALL' && c.category !== currentCat) return false;
-        if (searchQuery) {
-          const hay = (c.zh + ' ' + c.en + ' ' + (c.location || '') + ' ' + (c.category || '')).toLowerCase();
-          if (!hay.includes(searchQuery)) return false;
-        }
-        return true;
-      });
-    }
-
-    function renderCrops() {
-      const tbody = document.getElementById('cropsTbody');
-      const list = filterCrops();
-      tbody.innerHTML = list.map(c => {
-        const iconUrl = getCropIcon(c.key);
-        const seasons = (c.seasons || []).join('、') || '—';
-        const growthText = c.growth ? (c.regrowth ? `${c.growth}天 / 每${c.regrowth}天` : `${c.growth}天`) : '—';
-        return `
+<main>
+  <!-- Tab 1: Crops -->
+  <section id="tab-crops" class="tab-panel active">
+    <div class="note-box">
+      <strong>v5.3.0 更新重點：</strong>已補齊全部 14 種月亮洞穴進化作物之完整加工數據、修正長頸南瓜生長天數（7→13）與醃漬數值、補上白茄子再生天數（3）、調整鷹嘴豆季節為「夏」，並於加工收益矩陣中自動串接豆類「植物肉 → 肉乾 / 煙燻肉 / 醃漬肉」二次加工鏈。
+    </div>
+    <div class="controls">
+      <input type="search" id="crop-search" placeholder="搜尋中文或英文名稱..." />
+      <select id="crop-season">
+        <option value="">全部季節</option>
+        <option value="春">春</option>
+        <option value="夏">夏</option>
+        <option value="秋">秋</option>
+        <option value="冬">冬</option>
+      </select>
+      <select id="crop-cat">
+        <option value="">全部種類</option>
+        <option value="蔬菜">蔬菜</option>
+        <option value="根莖">根莖</option>
+        <option value="穀粒">穀粒</option>
+        <option value="豆類">豆類</option>
+        <option value="水果">水果</option>
+        <option value="種子">種子</option>
+        <option value="樹果">樹果</option>
+        <option value="樹香料">樹香料</option>
+      </select>
+      <label style="font-size:0.85rem;color:var(--muted);display:flex;align-items:center;gap:5px;">
+        <input type="checkbox" id="crop-evolved-only" /> 僅顯示進化作物 (14)
+      </label>
+    </div>
+    <div class="table-wrap">
+      <table id="crops-table">
+        <thead>
           <tr>
-            <td>
-              <div class="flex items-center gap-2">
-                ${iconUrl ? `<img src="${iconUrl}" class="icon-sm" alt="${c.zh}" loading="lazy" />` : ''}
-                <div>
-                  <div class="font-bold text-[#4A3525]">${c.zh}</div>
-                  <div class="text-xs text-[#7C6352]">${c.en}${c.note ? ` · <span class="text-[#C26A4A]">${c.note}</span>` : ''}</div>
-                </div>
-              </div>
-            </td>
-            <td class="text-center"><span class="px-2 py-0.5 rounded-full text-xs bg-[#EFE5D8]">${c.category}</span></td>
-            <td class="text-xs">${c.location || '—'}</td>
-            <td class="text-center text-xs">${growthText}</td>
-            <td class="text-center text-xs">${seasons}</td>
-            <td class="text-right font-mono">${val(c.contrib.wild)}</td>
-            <td class="text-right font-mono">${val(c.contrib.base)}</td>
-            <td class="text-right font-mono">${val(c.contrib.good)}</td>
-            <td class="text-right font-mono">${val(c.contrib.fine)}</td>
-            <td class="text-right font-mono font-bold text-[#5B7052]">${val(c.contrib.best)}</td>
-            <td class="text-center">
-              <button onclick="openCropModal('${c.key}')" class="px-2.5 py-1 rounded bg-[#5B7052] text-white text-xs hover:opacity-90">詳情</button>
-            </td>
+            <th>名稱</th>
+            <th>種類</th>
+            <th>季節</th>
+            <th class="num">生長</th>
+            <th class="num">再生</th>
+            <th class="num">野生</th>
+            <th class="num">普通</th>
+            <th class="num">優質</th>
+            <th class="num">上乘</th>
+            <th class="num">極佳</th>
           </tr>
-        `;
-      }).join('') || `<tr><td colspan="11" class="text-center py-6 text-[#7C6352]">找不到符合條件的作物</td></tr>`;
-    }
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
 
-    function renderMatrix() {
-      const q = document.getElementById('matrixQuality').value;
-      const tbody = document.getElementById('matrixTbody');
-      const list = filterCrops();
-      tbody.innerHTML = list.map(c => {
-        const raw = c.contrib[q] ?? null;
-        const juiceOrOil = lookupTable('juice', c.en, q) ?? lookupTable('oil', c.en, q);
-        const dried = lookupTable('dried_fruit', c.en, q);
-        const jam = lookupTable('jam', c.en, q);
-        const flourOrPlant = lookupTable('flour', c.en, q) ?? lookupTable('plant_meat', c.en, q);
-        const ferm = lookupTable('fermented_grain', c.en, q) ?? lookupTable('fermented_vegetable', c.en, q);
-        const pickled = lookupTable('pickled_vegetable', c.en, q) ?? lookupTable('pickled_root', c.en, q);
-        const beer = lookupTable('beer', c.en, q);
-        const mead = lookupTable('mead', c.en, q);
-        const wine = lookupTable('wine', c.en, q);
-        const agedWine = lookupTable('aged_wine', c.en, q);
-        const mulledWine = lookupTable('mulled_wine', c.en, q);
-
-        const entries = [
-          ['原作物', raw], ['果汁/油', juiceOrOil], ['果乾', dried], ['果醬', jam],
-          ['麵粉/植物肉', flourOrPlant], ['發酵', ferm], ['醃漬', pickled],
-          ['啤酒', beer], ['蜂蜜酒', mead], ['酒', wine], ['陳年酒', agedWine], ['熱紅酒', mulledWine]
-        ];
-        let bestName = '—', bestVal = -1;
-        for (const [n, v] of entries) {
-          if (typeof v === 'number' && v > bestVal) {
-            bestVal = v;
-            bestName = `${n} ${v}`;
-          }
-        }
-        const cls = v => (typeof v === 'number' && v === bestVal && bestVal > 0) ? 'best-cell' : '';
-        const iconUrl = getCropIcon(c.key);
-        return `
+  <!-- Tab 2: Processing Matrix -->
+  <section id="tab-matrix" class="tab-panel">
+    <div class="note-box">
+      <strong>自動串接規則：</strong>數值以<strong>極佳品質（Best）</strong>貢獻值呈現。豆類（Beans、Garbanzo、Lentils、Winter Peas）會自動透過 <code>{作物英文} Plant Meat</code> 串接<strong>肉乾 / 煙燻肉 / 醃漬肉（新版 ×4+30）</strong>，金色 👑 代表該作物的單次最高貢獻加工路線。
+    </div>
+    <div class="controls">
+      <input type="search" id="matrix-search" placeholder="搜尋作物名稱..." />
+      <select id="matrix-cat">
+        <option value="">全部種類</option>
+        <option value="蔬菜">蔬菜</option>
+        <option value="根莖">根莖</option>
+        <option value="穀粒">穀粒</option>
+        <option value="豆類">豆類</option>
+        <option value="水果">水果</option>
+        <option value="種子">種子</option>
+        <option value="樹果">樹果</option>
+        <option value="樹香料">樹香料</option>
+      </select>
+      <label style="font-size:0.85rem;color:var(--muted);display:flex;align-items:center;gap:5px;">
+        <input type="checkbox" id="matrix-evolved-only" /> 僅顯示進化作物
+      </label>
+    </div>
+    <div class="table-wrap">
+      <table id="matrix-table">
+        <thead>
           <tr>
-            <td>
-              <div class="flex items-center gap-1.5">
-                ${iconUrl ? `<img src="${iconUrl}" class="icon-sm" alt="" loading="lazy" />` : ''}
-                <span class="font-semibold">${c.zh}</span>
-              </div>
-            </td>
-            <td class="text-right font-mono ${cls(raw)}">${val(raw)}</td>
-            <td class="text-right font-mono ${cls(juiceOrOil)}">${val(juiceOrOil)}</td>
-            <td class="text-right font-mono ${cls(dried)}">${val(dried)}</td>
-            <td class="text-right font-mono ${cls(jam)}">${val(jam)}</td>
-            <td class="text-right font-mono ${cls(flourOrPlant)}">${val(flourOrPlant)}</td>
-            <td class="text-right font-mono ${cls(ferm)}">${val(ferm)}</td>
-            <td class="text-right font-mono ${cls(pickled)}">${val(pickled)}</td>
-            <td class="text-right font-mono ${cls(beer)}">${val(beer)}</td>
-            <td class="text-right font-mono ${cls(mead)}">${val(mead)}</td>
-            <td class="text-right font-mono ${cls(wine)}">${val(wine)}</td>
-            <td class="text-right font-mono ${cls(agedWine)}">${val(agedWine)}</td>
-            <td class="text-right font-mono ${cls(mulledWine)}">${val(mulledWine)}</td>
-            <td class="text-left text-xs font-bold text-[#9C5A00]">${bestVal > 0 ? '👑 ' + bestName : '—'}</td>
+            <th>作物</th>
+            <th>種類</th>
+            <th class="num">原作物</th>
+            <th class="num">最高收益</th>
+            <th class="num">果汁/油</th>
+            <th class="num">果乾/肉乾</th>
+            <th class="num">麵粉/植物肉</th>
+            <th class="num">發酵</th>
+            <th class="num">煙燻</th>
+            <th class="num">酒/啤酒</th>
+            <th class="num">陳年酒</th>
+            <th class="num">熱紅酒</th>
+            <th class="num">果醬</th>
+            <th class="num">蜂蜜酒</th>
+            <th class="num">醃漬</th>
           </tr>
-        `;
-      }).join('');
-    }
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
 
-    function renderProcessors() {
-      const devs = [
-        { key: 'brewer', zh: '釀酒器', en: 'Brewer', mode: '被動・不耗體力', cap: 1, rules: ['發酵穀物 ×1 → 啤酒 (×1.5, 4h)', '果汁 ×1 → 酒 (×2.5, 12h)', '蜂蜜 ×1 → 蜂蜜酒 (×2, 8h)'] },
-        { key: 'cask', zh: '陳釀桶', en: 'Cask', mode: '被動・不耗體力', cap: 1, rules: ['酒＋硬木 → 陳年酒 (×8.75, 168h)', '酒＋任意香草 → 熱紅酒 (×10, 192h)', '乳酪＋硬木 → 陳年乳酪 (72h)', '乳酪＋香草 → 香草乳酪 (96h)', '乳酪＋蘑菇 → 蘑菇乳酪 (120h)'] },
-        { key: 'cheese_cloth', zh: '起司布', en: 'Cheese Cloth', mode: '被動・不耗體力', cap: 2, rules: ['任意奶類 ×1 → 乳酪 (植物奶×3 / 羱羊奶×4, 8h)'] },
-        { key: 'fermenter', zh: '發酵器', en: 'Fermenter', mode: '被動・不耗體力', cap: 1, rules: ['水生動物 ×1 → 發酵魚 (×3, 16h)', '蔬菜 ×1 → 發酵蔬菜 (×4, 8h)', '奶類 ×1 → 酸奶油 (8h)', '穀粒 ×1 → 發酵穀物 (×3, 3h)'] },
-        { key: 'pickler', zh: '醃漬桶', en: 'Pickler', mode: '被動・不耗體力', cap: 1, rules: ['蔬菜／根莖＋醋 → 醃漬 (×6+30, 18h)', '肉類＋醋 → 醃漬肉 (×2+30, 18h)', '水生動物／蛋＋醋 → 醃漬 (×4+30, 18h)'] },
-        { key: 'press', zh: '榨汁機', en: 'Press', mode: '主動・耗體力', cap: 1, rules: ['水果/樹果/部分蔬根 → 果汁 (×2 / ×2.5)', '種子/橄欖/酪梨 → 油 (×2 / ×2.5)', '燕麥/杏仁/椰子 → 植物奶'] },
-        { key: 'mortar_and_pestle', zh: '研缽與研杵', en: 'Mortar and Pestle', mode: '主動・耗體力', cap: 1, rules: ['穀粒 → 麵粉 (×2)', '奶類 → 奶油', '蛋 → 美乃滋 (×2)', '肉 → 豬油 (×1.15)', '豆類 → 植物肉 (×1.5)'] },
-        { key: 'solar_dryer', zh: '太陽能乾燥器', en: 'Solar Dryer', mode: '被動・不耗體力', cap: 4, rules: ['水果/樹果/奶油南瓜/辣椒 → 果乾 (×3, 4h)', '水生動物 → 魚乾 (×1.6, 3h)', '肉類 → 肉乾 (×1.6, 4h)'] },
-        { key: 'smoker', zh: '煙燻架', en: 'Smoker', mode: '被動・不耗體力', cap: 4, rules: ['水生動物 → 煙燻魚 (×2, 4h)', '肉類 → 煙燻肉 (×2, 5h)'] },
-        { key: 'jam_maker', zh: '果醬機', en: 'Jam Maker', mode: '被動・不耗體力', cap: 1, rules: ['水果／樹果 ＋ 紅糖 → 果醬 (48h)'] },
-        { key: 'vinegar_fermenter', zh: '醋發酵器', en: 'Vinegar Fermenter', mode: '被動・不耗體力', cap: 1, rules: ['酒 / 啤酒 / 蜂蜜酒 → 醋 (貢獻值不變, 4h)'] },
-        { key: 'soap_maker', zh: '製皂機', en: 'Soap Maker', mode: '被動・不耗體力', cap: 1, rules: ['肥皂泡 ＋ (香草/樹香料/野花/玫瑰果) → 肥皂 (96h)'] },
-        { key: 'spindle_whorl', zh: '紡錘', en: 'Spindle Whorl', mode: '主動・耗1體力', cap: 1, rules: ['任意毛皮 ×1 → 毛線', '植物纖維 ×5 → 乾草捆'] },
-        { key: 'composter', zh: '堆肥桶', en: 'Composter', mode: '被動・不耗體力', cap: 2, rules: ['收穫物/糞便/羽毛/角/骨頭/貝殼/蘑菇 → 各類肥料 (詳見堆肥桶分頁)'] }
-      ];
-      document.getElementById('processorsGrid').innerHTML = devs.map(d => {
-        const iconUrl = getDeviceIcon(d.key);
-        return `
-          <div class="card p-4">
-            <div class="flex items-center gap-3 mb-2 pb-2 border-b border-[#E8DDD0]">
-              ${iconUrl ? `<img src="${iconUrl}" class="icon-md" alt="${d.zh}" />` : ''}
-              <div>
-                <h3 class="font-bold text-base">${d.zh} <span class="text-xs font-normal text-[#7C6352]">(${d.en})</span></h3>
-                <div class="text-xs text-[#5B7052] font-medium">${d.mode} · 容量 ${d.cap}</div>
-              </div>
-            </div>
-            <ul class="space-y-1 text-xs text-[#4A3525] list-disc pl-4">
-              ${d.rules.map(r => `<li>${r}</li>`).join('')}
-            </ul>
-          </div>
-        `;
-      }).join('');
-    }
+  <!-- Tab 3: Processors -->
+  <section id="tab-processors" class="tab-panel">
+    <div class="grid-cards" id="processors-grid"></div>
+  </section>
 
-    function renderFish() {
-      const list = (tables.pickled_fish || []).filter(f => !searchQuery || f.input.toLowerCase().includes(searchQuery));
-      document.getElementById('fishTbody').innerHTML = list.map(f => {
-        const rawEst = Math.round((f.base - 30) / 4);
-        const dried = Math.round(rawEst * 1.6);
-        const smoked = rawEst * 2;
-        const ferm = rawEst * 3;
-        return `
+  <!-- Tab 4: Composter -->
+  <section id="tab-composter" class="tab-panel">
+    <div class="table-wrap">
+      <table>
+        <thead>
           <tr>
-            <td class="font-semibold">${f.input}</td>
-            <td class="text-right font-mono">${dried}</td>
-            <td class="text-right font-mono">${smoked}</td>
-            <td class="text-right font-mono">${ferm}</td>
-            <td class="text-right font-mono best-cell">👑 ${f.base}</td>
+            <th>投入原料</th>
+            <th>產出成品</th>
+            <th>加工時間</th>
+            <th>效果說明</th>
           </tr>
-        `;
-      }).join('');
+        </thead>
+        <tbody id="composter-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Roots of Pacha 互動式攻略手冊 v5.3.0｜資料對齊 Roots of Pacha Wiki（含新版醃漬公式 ×4+30）
+</footer>
+
+<script>
+// Core Crop & Processing Database (68 items: 52 general crops + 16 tree products)
+const CROPS_DATA = [
+  // --- 14 Evolved Crops (Moon Cave) with full audited processing values (Best quality) ---
+  { zh:"白草莓", en:"White Strawberry", cat:"水果", evolved:true, seasons:["夏"], growth:6, regrowth:3, c:[null,17,21,24,28],
+    p:{ "果乾":65, "果汁":41, "酒":104, "陳年酒":365, "熱紅酒":416, "果醬":333, "蜂蜜酒":93 } },
+  { zh:"黑芝麻", en:"Black Sesame", cat:"種子", evolved:true, seasons:["春","夏"], growth:8, regrowth:4, c:[null,15,18,21,24],
+    p:{ "油":48, "蜂蜜酒":99 } },
+  { zh:"藍玉米", en:"Blue Corn", cat:"穀粒", evolved:true, seasons:["夏","秋"], growth:7, regrowth:3, c:[null,47,57,66,76],
+    p:{ "麵粉":151, "發酵":226, "啤酒":339 } },
+  { zh:"羽衣甘藍", en:"Curly Kale", cat:"蔬菜", evolved:true, seasons:["春","秋"], growth:6, regrowth:null, c:[null,38,46,54,61],
+    p:{ "果汁":122, "發酵":243, "酒":304, "陳年酒":1064, "熱紅酒":1216, "醃漬":413 } },
+  { zh:"巨蔥", en:"Giant Leek", cat:"根莖", evolved:true, seasons:["冬"], growth:8, regrowth:null, c:[null,32,39,45,52],
+    p:{ "發酵":205, "醃漬":355 } },
+  { zh:"橘胡蘿蔔", en:"Orange Carrot", cat:"根莖", evolved:true, seasons:["春"], growth:6, regrowth:null, c:[null,32,39,45,52],
+    p:{ "果汁":102, "酒":256, "陳年酒":896, "熱紅酒":1024, "醃漬":355 } },
+  { zh:"橘甜椒", en:"Orange Bell Pepper", cat:"蔬菜", evolved:true, seasons:["夏","秋"], growth:7, regrowth:3, c:[null,13,16,19,21],
+    p:{ "果乾":63, "發酵":85, "醃漬":173 } },
+  { zh:"紫花椰菜", en:"Purple Cauliflower", cat:"蔬菜", evolved:true, seasons:["春","冬"], growth:10, regrowth:null, c:[null,47,57,66,76],
+    p:{ "果汁":151, "發酵":301, "酒":376, "陳年酒":1315, "熱紅酒":1504, "醃漬":499 } },
+  { zh:"彩虹甜菜", en:"Rainbow Chard", cat:"根莖", evolved:true, seasons:["春","冬"], growth:7, regrowth:null, c:[null,38,46,54,61],
+    p:{ "發酵":243, "醃漬":413 } },
+  { zh:"紫甘藍", en:"Red Cabbage", cat:"蔬菜", evolved:true, seasons:["秋","冬"], growth:8, regrowth:null, c:[null,41,50,58,66],
+    p:{ "果汁":131, "發酵":262, "酒":328, "陳年酒":1148, "熱紅酒":1312, "醃漬":442 } },
+  { zh:"紅蔥頭", en:"Shallot", cat:"根莖", evolved:true, seasons:["秋"], growth:7, regrowth:4, c:[null,17,21,24,28],
+    p:{ "醃漬":211 } },
+  { zh:"長頸南瓜", en:"Tromboncino Squash", cat:"蔬菜", evolved:true, seasons:["秋"], growth:13, regrowth:null, c:[null,59,71,83,95],
+    p:{ "果乾":282, "發酵":377, "蜂蜜酒":256, "醃漬":614 } },
+  { zh:"白茄子", en:"White Eggplant", cat:"蔬菜", evolved:true, seasons:["夏","秋"], growth:7, regrowth:3, c:[null,14,17,20,23],
+    p:{ "發酵":89, "蜂蜜酒":96, "醃漬":182 } },
+  { zh:"黃番茄", en:"Yellow Tomato", cat:"蔬菜", evolved:true, seasons:["春","夏"], growth:10, regrowth:4, c:[null,16,20,23,26],
+    p:{ "果乾":77, "果汁":51, "發酵":103, "酒":128, "陳年酒":448, "熱紅酒":512, "蜂蜜酒":105, "醃漬":201 } },
+
+  // --- Legumes (with secondary Plant Meat -> Dried / Smoked / Pickled chain) ---
+  { zh:"鷹嘴豆", en:"Garbanzo", cat:"豆類", evolved:false, seasons:["夏"], growth:8, regrowth:6, c:[12,15,18,21,24],
+    p:{ "植物肉":36, "蜂蜜酒":100 }, secondary:{ "肉乾":56, "煙燻":71, "醃漬":189 } },
+  { zh:"冬豌豆", en:"Winter Peas", cat:"豆類", evolved:false, seasons:["冬"], growth:12, regrowth:2, c:[7,9,11,13,15],
+    p:{ "植物肉":23, "蜂蜜酒":80 }, secondary:{ "肉乾":36, "煙燻":45, "醃漬":138 } },
+  { zh:"扁豆", en:"Lentils", cat:"豆類", evolved:false, seasons:["春","秋"], growth:9, regrowth:4, c:[10,13,16,19,22],
+    p:{ "植物肉":33, "蜂蜜酒":92 }, secondary:{ "肉乾":53, "煙燻":66, "醃漬":176 } },
+  { zh:"豆子", en:"Beans", cat:"豆類", evolved:false, seasons:["春","夏"], growth:7, regrowth:3, c:[11,14,17,20,23],
+    p:{ "植物肉":35, "蜂蜜酒":96 }, secondary:{ "肉乾":56, "煙燻":70, "醃漬":184 } },
+
+  // --- General Grains ---
+  { zh:"莧菜", en:"Amaranth", cat:"穀粒", evolved:false, seasons:["夏"], growth:6, regrowth:null, c:[12,15,18,21,24], p:{ "麵粉":48, "發酵":72, "啤酒":109 } },
+  { zh:"蕎麥", en:"Buckwheat", cat:"穀粒", evolved:false, seasons:["秋"], growth:6, regrowth:null, c:[24,32,39,45,51], p:{ "麵粉":103, "發酵":154, "啤酒":231, "蜂蜜酒":160 } },
+  { zh:"玉米", en:"Corn", cat:"穀粒", evolved:false, seasons:["夏","秋"], growth:7, regrowth:3, c:[29,38,46,54,61], p:{ "麵粉":122, "發酵":183, "啤酒":274 } },
+  { zh:"小米", en:"Millet", cat:"穀粒", evolved:false, seasons:["春","夏"], growth:6, regrowth:null, c:[24,32,39,45,51], p:{ "麵粉":103, "發酵":154, "啤酒":231 } },
+  { zh:"燕麥", en:"Oats", cat:"穀粒", evolved:false, seasons:["秋","冬"], growth:6, regrowth:null, c:[24,32,39,45,51], p:{ "麵粉":103, "發酵":154, "啤酒":231 } },
+  { zh:"藜麥", en:"Quinoa", cat:"穀粒", evolved:false, seasons:["秋"], growth:7, regrowth:null, c:[29,38,46,54,61], p:{ "麵粉":122, "發酵":183, "啤酒":274 } },
+  { zh:"稻米", en:"Rice", cat:"穀粒", evolved:false, seasons:["夏"], growth:9, regrowth:null, c:[21,38,46,54,61], p:{ "麵粉":122, "發酵":183, "啤酒":274 } },
+  { zh:"黑麥", en:"Rye", cat:"穀粒", evolved:false, seasons:["冬"], growth:8, regrowth:null, c:[27,36,44,51,58], p:{ "麵粉":116, "發酵":173, "啤酒":260 } },
+  { zh:"苔麩", en:"Teff", cat:"穀粒", evolved:false, seasons:["夏"], growth:5, regrowth:null, c:[23,30,36,42,48], p:{ "麵粉":96, "發酵":144, "啤酒":216 } },
+  { zh:"小麥", en:"Wheat", cat:"穀粒", evolved:false, seasons:["春","秋"], growth:6, regrowth:null, c:[23,30,36,42,48], p:{ "麵粉":96, "發酵":144, "啤酒":216 } },
+
+  // --- General Roots ---
+  { zh:"甜菜", en:"Beets", cat:"根莖", evolved:false, seasons:["春","冬"], growth:6, regrowth:null, c:[24,32,39,45,52], p:{ "果汁":104, "醃漬":356 } },
+  { zh:"胡蘿蔔", en:"Carrot", cat:"根莖", evolved:false, seasons:["春"], growth:6, regrowth:null, c:[21,28,34,40,45], p:{ "果汁":90, "醃漬":317 } },
+  { zh:"木薯", en:"Cassava", cat:"根莖", evolved:false, seasons:["秋"], growth:8, regrowth:null, c:[24,32,39,45,52], p:{ "醃漬":356 } },
+  { zh:"大蒜", en:"Garlic", cat:"根莖", evolved:false, seasons:["春"], growth:6, regrowth:null, c:[21,28,34,40,45], p:{ "醃漬":317 } },
+  { zh:"洋蔥", en:"Onion", cat:"根莖", evolved:false, seasons:["秋"], growth:5, regrowth:null, c:[10,13,16,19,21], p:{ "醃漬":173 } },
+  { zh:"馬鈴薯", en:"Potato", cat:"根莖", evolved:false, seasons:["春"], growth:7, regrowth:null, c:[24,32,39,45,52], p:{ "醃漬":356 } },
+  { zh:"地瓜", en:"Sweet Potato", cat:"根莖", evolved:false, seasons:["夏","秋"], growth:7, regrowth:null, c:[26,34,41,48,55], p:{ "蜂蜜酒":168, "醃漬":375 } },
+
+  // --- General Vegetables ---
+  { zh:"花椰菜", en:"Broccoli", cat:"蔬菜", evolved:false, seasons:["春","冬"], growth:8, regrowth:null, c:[29,38,46,54,61], p:{ "發酵":244, "醃漬":413 } },
+  { zh:"奶油南瓜", en:"Butternut Squash", cat:"蔬菜", evolved:false, seasons:["秋"], growth:9, regrowth:null, c:[35,46,55,65,74], p:{ "果乾":222, "發酵":295, "蜂蜜酒":212, "醃漬":490 } },
+  { zh:"高麗菜", en:"Cabbage", cat:"蔬菜", evolved:false, seasons:["秋","冬"], growth:7, regrowth:null, c:[26,34,41,48,55], p:{ "發酵":218, "醃漬":375 } },
+  { zh:"辣椒", en:"Chile", cat:"蔬菜", evolved:false, seasons:["夏","秋"], growth:6, regrowth:3, c:[7,9,11,13,15], p:{ "果乾":45, "發酵":58, "醃漬":135 } },
+  { zh:"茄子", en:"Eggplant", cat:"蔬菜", evolved:false, seasons:["夏","秋"], growth:7, regrowth:3, c:[8,10,12,14,16], p:{ "發酵":64, "蜂蜜酒":84, "醃漬":144 } },
+  { zh:"茴香", en:"Fennel", cat:"蔬菜", evolved:false, seasons:["春","秋"], growth:7, regrowth:null, c:[30,40,48,56,64], p:{ "發酵":256, "蜂蜜酒":190, "醃漬":432 } },
+  { zh:"甘藍", en:"Kohlrabi", cat:"蔬菜", evolved:false, seasons:["春","冬"], growth:6, regrowth:null, c:[23,30,36,42,48], p:{ "發酵":192, "醃漬":336 } },
+  { zh:"萵苣", en:"Lettuce", cat:"蔬菜", evolved:false, seasons:["春"], growth:5, regrowth:null, c:[21,28,34,40,45], p:{ "醃漬":317 } },
+  { zh:"南瓜", en:"Pumpkin", cat:"蔬菜", evolved:false, seasons:["秋"], growth:10, regrowth:null, c:[38,50,60,70,80], p:{ "發酵":320, "蜂蜜酒":224, "醃漬":528 } },
+  { zh:"海芥藍", en:"Sea Kale", cat:"蔬菜", evolved:false, seasons:["春","夏"], growth:6, regrowth:null, c:[24,32,39,45,52], p:{ "發酵":205, "醃漬":356 } },
+  { zh:"番茄", en:"Tomato", cat:"蔬菜", evolved:false, seasons:["春","夏"], growth:10, regrowth:4, c:[9,11,13,16,18], p:{ "發酵":71, "蜂蜜酒":88, "醃漬":154 } },
+
+  // --- General Fruits & Seeds ---
+  { zh:"葡萄", en:"Grapes", cat:"水果", evolved:false, seasons:["秋"], growth:8, regrowth:3, c:[11,14,17,20,23], p:{ "果乾":69, "果汁":46, "蜂蜜酒":90 } },
+  { zh:"鳳梨", en:"Pineapple", cat:"水果", evolved:false, seasons:["夏"], growth:12, regrowth:null, c:[36,48,58,68,77], p:{ "果乾":231, "果汁":154, "蜂蜜酒":248 } },
+  { zh:"仙人掌果", en:"Prickly Pear", cat:"水果", evolved:false, seasons:["夏"], growth:6, regrowth:3, c:[10,13,16,19,21], p:{ "果乾":63, "果汁":42, "蜂蜜酒":88 } },
+  { zh:"草莓", en:"Strawberry", cat:"水果", evolved:false, seasons:["夏"], growth:6, regrowth:3, c:[10,13,16,19,21], p:{ "果乾":63, "果汁":42, "蜂蜜酒":84 } },
+  { zh:"芝麻", en:"Sesame", cat:"種子", evolved:false, seasons:["春","夏"], growth:8, regrowth:4, c:[8,10,12,14,16], p:{ "油":32, "蜂蜜酒":88 } },
+  { zh:"向日葵", en:"Sunflower", cat:"種子", evolved:false, seasons:["夏","秋"], growth:5, regrowth:null, c:[18,24,29,34,39], p:{ "油":78, "蜂蜜酒":154 } },
+
+  // --- Tree Fruits & Products (16 items) ---
+  { zh:"杏仁", en:"Almond", cat:"樹果", evolved:false, seasons:[], growth:null, regrowth:null, c:[null,null,null,null,13], p:{ "果汁":32 } },
+  { zh:"奈果", en:"Alma", cat:"樹果", evolved:false, seasons:["秋"], growth:null, regrowth:null, c:[null,null,null,null,19], p:{} },
+  { zh:"酪梨", en:"Avocado", cat:"樹果", evolved:false, seasons:["春","秋"], growth:21, regrowth:6, c:[9,12,15,17,20], p:{ "油":48 } },
+  { zh:"香蕉", en:"Banana", cat:"樹果", evolved:false, seasons:["夏"], growth:null, regrowth:null, c:[null,null,null,null,21], p:{} },
+  { zh:"黑醋栗", en:"Blackcurrant", cat:"樹果", evolved:false, seasons:["夏"], growth:null, regrowth:null, c:[null,null,null,null,18], p:{} },
+  { zh:"可可豆", en:"Cacao Bean", cat:"樹香料", evolved:false, seasons:["秋"], growth:null, regrowth:null, c:[null,null,null,null,39], p:{} },
+  { zh:"櫻桃", en:"Cherry", cat:"樹果", evolved:false, seasons:["春"], growth:null, regrowth:null, c:[null,null,null,null,22], p:{} },
+  { zh:"枸櫞", en:"Citron", cat:"樹果", evolved:false, seasons:["冬"], growth:null, regrowth:null, c:[null,12,15,17,19], p:{ "果乾":58, "果汁":48, "酒":120, "陳年酒":420, "熱紅酒":480, "果醬":308 } },
+  { zh:"椰子", en:"Coconut", cat:"樹果", evolved:false, seasons:[], growth:null, regrowth:null, c:[null,null,null,null,16], p:{} },
+  { zh:"棗子", en:"Date", cat:"樹果", evolved:false, seasons:["秋"], growth:null, regrowth:null, c:[null,null,null,null,17], p:{} },
+  { zh:"無花果", en:"Fig", cat:"樹果", evolved:false, seasons:["秋"], growth:null, regrowth:null, c:[null,null,null,null,20], p:{} },
+  { zh:"芒果", en:"Mango", cat:"樹果", evolved:false, seasons:["夏"], growth:null, regrowth:null, c:[null,null,null,null,26], p:{} },
+  { zh:"橄欖", en:"Olive", cat:"樹果", evolved:false, seasons:["秋"], growth:null, regrowth:null, c:[null,null,null,null,21], p:{} },
+  { zh:"松果", en:"Pine Cone", cat:"樹果", evolved:false, seasons:[], growth:null, regrowth:null, c:[null,null,null,null,4], p:{} },
+  { zh:"石榴", en:"Pomegranate", cat:"樹果", evolved:false, seasons:["秋"], growth:null, regrowth:null, c:[null,null,null,null,24], p:{} },
+  { zh:"香草莢", en:"Vanilla Bean", cat:"樹香料", evolved:false, seasons:["夏"], growth:null, regrowth:null, c:[null,null,null,null,26], p:{} }
+];
+
+const PROCESSORS = [
+  { zh:"醃漬桶", en:"Pickler", mode:"被動（免體力，18h）", recipes:[
+    "任意蔬菜 ×1 ＋ 任意醋 ×1 → 醃漬蔬菜 (×6+30)",
+    "任意根莖 ×1 ＋ 任意醋 ×1 → 醃漬根莖 (×6+30)",
+    "任意肉類／植物肉 ×1 ＋ 任意醋 ×1 → 醃漬肉 (×4+30, 18h)",
+    "任意水生動物 ×1 ＋ 任意醋 ×1 → 醃漬魚 (×4+30)",
+    "任意蛋 ×1 ＋ 任意醋 ×1 → 醃蛋 (×4+30)"
+  ]},
+  { zh:"釀酒器", en:"Brewer", mode:"被動（免體力）", recipes:[
+    "發酵穀物 ×1 → 啤酒 (×1.5, 4h)",
+    "任意果汁 ×1 → 酒 (×2.5, 12h)",
+    "任意蜂蜜 ×1 → 蜂蜜酒 (×2, 8h)"
+  ]},
+  { zh:"陳釀桶", en:"Cask", mode:"被動（免體力，只看主原料品質）", recipes:[
+    "任意酒 ×1 ＋ 硬木 ×1 → 陳年酒 (×3.5, 168h)",
+    "任意酒 ×1 ＋ 任意香草 ×1 → 熱紅酒 (×4, 192h)",
+    "任意乳酪 ×1 ＋ 硬木 ×1 → 陳年乳酪 (72h)",
+    "任意乳酪 ×1 ＋ 任意香草 ×1 → 香草乳酪 (96h)",
+    "任意乳酪 ×1 ＋ 任意蘑菇 ×1 → 蘑菇乳酪 (120h)"
+  ]},
+  { zh:"發酵器", en:"Fermenter", mode:"被動（免體力）", recipes:[
+    "大部分蔬菜 ×1 → 發酵蔬菜 (×4, 8h)",
+    "任意穀粒 ×1 → 發酵穀物 (×3, 3h)",
+    "任意奶類 ×1 → 酸奶油 (8h)",
+    "任意水生動物 ×1 → 發酵魚 (×3, 16h)"
+  ]},
+  { zh:"榨汁機", en:"Press", mode:"主動（耗體力）", recipes:[
+    "水果／部分蔬菜／部分根莖 → 果汁 (×2)",
+    "樹果 → 果汁 (×2.5)",
+    "任意種子 → 油 (×2)；橄欖/酪梨 → 油 (×2.5)",
+    "燕麥 → 燕麥奶 (×2)；杏仁/椰子 → 植物奶 (×2.5)",
+    "肉類／海藻 → 明膠 (×1.8)"
+  ]},
+  { zh:"太陽能乾燥器", en:"Solar Dryer", mode:"被動（免體力，最多 4 個）", recipes:[
+    "任意水果／樹果／奶油南瓜／辣椒 → 果乾 (×3, 4h)",
+    "任意肉類／植物肉 → 肉乾 (×1.6, 4h)",
+    "任意水生動物 → 魚乾 (×1.6, 3h)"
+  ]},
+  { zh:"煙燻架", en:"Smoker", mode:"被動（免體力，最多 4 個）", recipes:[
+    "任意水生動物 → 煙燻魚 (×2, 4h)",
+    "任意肉類／植物肉 → 煙燻肉 (×2, 5h)"
+  ]},
+  { zh:"研缽與研杵", en:"Mortar and Pestle", mode:"主動（耗體力）", recipes:[
+    "任意穀粒 → 麵粉 (×2)",
+    "任意豆類 → 植物肉 (×1.5)",
+    "任意蛋 → 美乃滋 (×2)",
+    "任意奶類 → 奶油 (×2~3)",
+    "任意動物肉類 → 豬油 (×1.15)"
+  ]},
+  { zh:"醋發酵器", en:"Vinegar Fermenter", mode:"被動（免體力，4h）", recipes:[
+    "任意酒／啤酒／蜂蜜酒 ×1 → 醋 (×1，主要用於醃漬桶)"
+  ]},
+  { zh:"起司布", en:"Cheese Cloth", mode:"被動（免體力，最多 2 個，8h）", recipes:[
+    "任意奶類 ×1 → 乳酪 (植物奶 ×3 / 動物奶 ×4)"
+  ]},
+  { zh:"果醬機", en:"Jam Maker", mode:"被動（免體力，48h）", recipes:[
+    "任意水果／樹果 ×1 ＋ 紅糖 ×1 → 果醬"
+  ]},
+  { zh:"製皂機", en:"Soap Maker", mode:"被動（免體力，96h）", recipes:[
+    "肥皂泡 ×1 ＋ (任意香草 / 樹香料 / 野花 / 玫瑰果) ×1 → 肥皂"
+  ]},
+  { zh:"紡錘", en:"Spindle Whorl", mode:"主動（每次 1 點體力）", recipes:[
+    "任意毛皮 ×1 → 毛線",
+    "植物纖維 ×5 → 乾草捆"
+  ]},
+  { zh:"堆肥桶", en:"Composter", mode:"被動（免體力，容量 2）", recipes:[
+    "見「堆肥桶配方」分頁"
+  ]}
+];
+
+const COMPOSTER_RECIPES = [
+  ["任意收穫物 ×2", "堆肥 ×8", "24h", "提高高品質作物機率"],
+  ["任意收穫物 ×1 ＋ 動物糞便 ×1", "堆肥 ×8", "16h", "提高高品質作物機率"],
+  ["動物糞便 ×2", "堆肥 ×8", "8h", "提高高品質作物機率"],
+  ["任意羽毛 ×2", "羽毛粉 ×8", "16h", "小幅加快生長速度"],
+  ["任意角 ×2", "角粉 ×8", "16h", "小幅提高產量機率"],
+  ["骨頭 ×2 / 貝殼 ×2", "骨粉 ×8", "16h", "土壤水分維持到隔天"],
+  ["骨頭 ×1 ＋ 任意貝殼 ×1", "骨粉 ×8", "12h", "土壤水分維持到隔天"],
+  ["任意蘑菇 ×2", "菌肥 ×4", "16h", "跨非生長季多收成最後一次"],
+  ["任意廄肥 ×1 ＋ 任意收穫物／糞便 ×1", "優質堆肥 ×8", "24h", "提高高品質作物機率"],
+  ["任意廄肥 ×1 ＋ 任意羽毛 ×1", "優質羽毛粉 ×8", "24h", "加快生長速度"],
+  ["任意廄肥 ×1 ＋ 任意角 ×1", "優質角粉 ×8", "24h", "提高產量機率"],
+  ["任意廄肥 ×1 ＋ 骨頭／貝殼 ×1", "優質骨粉 ×8", "24h", "土壤水分維持兩天"]
+];
+
+// Tab switching
+document.querySelectorAll('#main-tabs button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#main-tabs button').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+function valOrDash(v) { return (v === null || v === undefined) ? '<span class="muted">—</span>' : v; }
+
+function renderCrops() {
+  const q = document.getElementById('crop-search').value.trim().toLowerCase();
+  const s = document.getElementById('crop-season').value;
+  const cat = document.getElementById('crop-cat').value;
+  const evoOnly = document.getElementById('crop-evolved-only').checked;
+  const tbody = document.querySelector('#crops-table tbody');
+  const rows = CROPS_DATA.filter(c => {
+    if (q && !c.zh.toLowerCase().includes(q) && !c.en.toLowerCase().includes(q)) return false;
+    if (s && !c.seasons.includes(s)) return false;
+    if (cat && c.cat !== cat) return false;
+    if (evoOnly && !c.evolved) return false;
+    return true;
+  });
+  tbody.innerHTML = rows.map(c => `
+    <tr>
+      <td><div class="crop-name"><strong>${c.zh}</strong> <span class="sub">${c.en}</span> ${c.evolved ? '<span class="tag evolved">進化</span>' : ''}</div></td>
+      <td><span class="tag">${c.cat}</span></td>
+      <td>${c.seasons.length ? c.seasons.map(x => `<span class="tag">${x}</span>`).join('') : '<span class="muted">—</span>'}</td>
+      <td class="num">${valOrDash(c.growth)}</td>
+      <td class="num">${valOrDash(c.regrowth)}</td>
+      <td class="num">${valOrDash(c.c[0])}</td>
+      <td class="num">${valOrDash(c.c[1])}</td>
+      <td class="num">${valOrDash(c.c[2])}</td>
+      <td class="num">${valOrDash(c.c[3])}</td>
+      <td class="num"><strong>${valOrDash(c.c[4])}</strong></td>
+    </tr>
+  `).join('');
+}
+
+function renderMatrix() {
+  const q = document.getElementById('matrix-search').value.trim().toLowerCase();
+  const cat = document.getElementById('matrix-cat').value;
+  const evoOnly = document.getElementById('matrix-evolved-only').checked;
+  const tbody = document.querySelector('#matrix-table tbody');
+  const rows = CROPS_DATA.filter(c => {
+    if (q && !c.zh.toLowerCase().includes(q) && !c.en.toLowerCase().includes(q)) return false;
+    if (cat && c.cat !== cat) return false;
+    if (evoOnly && !c.evolved) return false;
+    return true;
+  });
+  tbody.innerHTML = rows.map(c => {
+    const raw = c.c[4] || 0;
+    const p = c.p || {};
+    const sec = c.secondary || {}; // Legume Plant Meat secondary processing chain
+    const juiceOrOil = p["果汁"] ?? p["油"] ?? null;
+    const dried = p["果乾"] ?? sec["肉乾"] ?? null;
+    const flourOrMeat = p["麵粉"] ?? p["植物肉"] ?? null;
+    const ferm = p["發酵"] ?? null;
+    const smoked = sec["煙燻"] ?? null;
+    const wineOrBeer = p["酒"] ?? p["啤酒"] ?? null;
+    const aged = p["陳年酒"] ?? null;
+    const mulled = p["熱紅酒"] ?? null;
+    const jam = p["果醬"] ?? null;
+    const mead = p["蜂蜜酒"] ?? null;
+    const pickled = p["醃漬"] ?? sec["醃漬"] ?? null;
+
+    const candidates = [
+      ["原作物", raw],
+      [p["油"] ? "油" : "果汁", juiceOrOil],
+      [sec["肉乾"] ? "肉乾" : "果乾", dried],
+      [p["植物肉"] ? "植物肉" : "麵粉", flourOrMeat],
+      ["發酵", ferm],
+      ["煙燻", smoked],
+      [p["啤酒"] ? "啤酒" : "酒", wineOrBeer],
+      ["陳年酒", aged],
+      ["熱紅酒", mulled],
+      ["果醬", jam],
+      ["蜂蜜酒", mead],
+      ["醃漬", pickled]
+    ].filter(x => x[1] !== null && x[1] !== undefined && x[1] > 0);
+
+    let bestLabel = "原作物", bestVal = raw;
+    for (const [lbl, val] of candidates) {
+      if (val > bestVal) { bestVal = val; bestLabel = lbl; }
     }
+    const cell = (v) => v === null || v === undefined
+      ? '<td class="num muted">—</td>'
+      : `<td class="num ${v === bestVal && bestVal > 0 ? 'best-cell' : ''}">${v}</td>`;
 
-    function renderComposter() {
-      const comp = (DATA.processors || []).find(p => p.id === 'composter');
-      document.getElementById('composterHeaderIcon').src = getDeviceIcon('composter');
-      if (!comp) return;
-      document.getElementById('composterTbody').innerHTML = comp.recipes.map(r => `
-        <tr>
-          <td class="font-medium">${r.input}</td>
-          <td class="font-bold text-[#5B7052]">${r.output}</td>
-          <td class="text-center font-mono">${r.time_hours}</td>
-          <td class="text-xs text-[#7C6352]">${r.effect}</td>
-        </tr>
-      `).join('');
-    }
+    return `
+      <tr>
+        <td><div class="crop-name"><strong>${c.zh}</strong> <span class="sub">${c.en}</span> ${c.evolved ? '<span class="tag evolved">進化</span>' : ''}</div></td>
+        <td><span class="tag">${c.cat}</span></td>
+        <td class="num">${valOrDash(raw || null)}</td>
+        <td class="num"><span class="crown-badge">👑 ${bestLabel} ${bestVal || '—'}</span></td>
+        ${cell(juiceOrOil)}
+        ${cell(dried)}
+        ${cell(flourOrMeat)}
+        ${cell(ferm)}
+        ${cell(smoked)}
+        ${cell(wineOrBeer)}
+        ${cell(aged)}
+        ${cell(mulled)}
+        ${cell(jam)}
+        ${cell(mead)}
+        ${cell(pickled)}
+      </tr>
+    `;
+  }).join('');
+}
 
-    window.openCropModal = function(key) {
-      const c = allCrops.find(x => x.key === key);
-      if (!c) return;
-      document.getElementById('modalIcon').src = getCropIcon(c.key);
-      document.getElementById('modalTitle').textContent = `${c.zh} (${c.en})`;
-      document.getElementById('modalSub').textContent = `${c.category} · ${c.location || '—'} · 季節：${(c.seasons || []).join('、') || '—'}`;
+function renderProcessors() {
+  document.getElementById('processors-grid').innerHTML = PROCESSORS.map(pr => `
+    <div class="card">
+      <h3>${pr.zh} <span class="muted" style="font-size:0.85rem;font-weight:400;">(${pr.en})</span></h3>
+      <div class="meta">${pr.mode}</div>
+      <ul>${pr.recipes.map(r => `<li>${r}</li>`).join('')}</ul>
+    </div>
+  `).join('');
+}
 
-      const mapUrl = (imgs.seedMaps && imgs.seedMaps[c.key]) || '';
-      const stages = (imgs.stageImages && imgs.stageImages[c.key]) || null;
+function renderComposter() {
+  document.getElementById('composter-tbody').innerHTML = COMPOSTER_RECIPES.map(r => `
+    <tr>
+      <td>${r[0]}</td>
+      <td><strong>${r[1]}</strong></td>
+      <td>${r[2]}</td>
+      <td class="muted">${r[3]}</td>
+    </tr>
+  `).join('');
+}
 
-      let html = `
-        <div class="grid grid-cols-5 gap-2 text-center bg-[#FAF4EC] p-2.5 rounded-lg border border-[#E8DDD0]">
-          <div><div class="text-xs text-[#7C6352]">野生</div><div class="font-bold font-mono">${val(c.contrib.wild)}</div></div>
-          <div><div class="text-xs text-[#7C6352]">普通</div><div class="font-bold font-mono">${val(c.contrib.base)}</div></div>
-          <div><div class="text-xs text-[#7C6352]">優質</div><div class="font-bold font-mono">${val(c.contrib.good)}</div></div>
-          <div><div class="text-xs text-[#7C6352]">上乘</div><div class="font-bold font-mono">${val(c.contrib.fine)}</div></div>
-          <div><div class="text-xs text-[#9C5A00]">極佳</div><div class="font-bold font-mono text-[#9C5A00]">${val(c.contrib.best)}</div></div>
-        </div>
-      `;
+['crop-search','crop-season','crop-cat','crop-evolved-only'].forEach(id => {
+  document.getElementById(id).addEventListener('input', renderCrops);
+  document.getElementById(id).addEventListener('change', renderCrops);
+});
+['matrix-search','matrix-cat','matrix-evolved-only'].forEach(id => {
+  document.getElementById(id).addEventListener('input', renderMatrix);
+  document.getElementById(id).addEventListener('change', renderMatrix);
+});
 
-      if (mapUrl) {
-        html += `
-          <div>
-            <h4 class="font-bold mb-1.5 text-sm">📍 種子位置地圖</h4>
-            <img src="${mapUrl}" alt="種子位置地圖" class="w-full rounded-lg border border-[#D3C5B4]" loading="lazy" />
-          </div>
-        `;
-      }
-
-      if (stages && Object.keys(stages).length > 0) {
-        const hasAny = stages.seed || stages.wild1 || stages.wild2 || stages.wild3 || stages.wild4 || stages.dom1 || stages.dom2 || stages.dom3 || stages.dom4;
-        if (hasAny) {
-          const imgCell = (url, alt) => url
-            ? `<img src="${url}" alt="${alt}" loading="lazy" />`
-            : `<span class="text-[#7C6352]/50">—</span>`;
-          const hasWild = Boolean(stages.wild1 || stages.wild2 || stages.wild3 || stages.wild4);
-          html += `
-            <div>
-              <h4 class="font-bold mb-1.5 text-sm">🌱 成長階段圖</h4>
-              <div class="stage-table-wrap">
-                <table class="stage-table">
-                  <thead>
-                    <tr>
-                      <th>類型<br><span style="font-size:0.75em;font-weight:500;">Type</span></th>
-                      <th>Stage 0</th>
-                      <th>Stage 1</th>
-                      <th>Stage 2</th>
-                      <th>Stage 3</th>
-                      <th>Stage 4<br><span style="font-size:0.75em;font-weight:500;">(Harvest)</span></th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    ${hasWild ? `
-                    <tr>
-                      <td class="stage-type">野生<br><span style="font-size:0.75em;opacity:0.8;">Wild</span></td>
-                      <td class="stage-seed" rowspan="2">${imgCell(stages.seed, 'Stage 0')}</td>
-                      <td>${imgCell(stages.wild1, 'Wild Stage 1')}</td>
-                      <td>${imgCell(stages.wild2, 'Wild Stage 2')}</td>
-                      <td>${imgCell(stages.wild3, 'Wild Stage 3')}</td>
-                      <td>${imgCell(stages.wild4, 'Wild Stage 4')}</td>
-                    </tr>
-                    <tr>
-                      <td class="stage-type">馴化<br><span style="font-size:0.75em;opacity:0.8;">Domesticated</span></td>
-                      <td>${imgCell(stages.dom1, 'Domesticated Stage 1')}</td>
-                      <td>${imgCell(stages.dom2, 'Domesticated Stage 2')}</td>
-                      <td>${imgCell(stages.dom3, 'Domesticated Stage 3')}</td>
-                      <td>${imgCell(stages.dom4, 'Domesticated Stage 4')}</td>
-                    </tr>
-                    ` : `
-                    <tr>
-                      <td class="stage-type">馴化<br><span style="font-size:0.75em;opacity:0.8;">Domesticated</span></td>
-                      <td class="stage-seed">${imgCell(stages.seed, 'Stage 0')}</td>
-                      <td>${imgCell(stages.dom1, 'Domesticated Stage 1')}</td>
-                      <td>${imgCell(stages.dom2, 'Domesticated Stage 2')}</td>
-                      <td>${imgCell(stages.dom3, 'Domesticated Stage 3')}</td>
-                      <td>${imgCell(stages.dom4, 'Domesticated Stage 4')}</td>
-                    </tr>
-                    `}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          `;
-        }
-      }
-
-      document.getElementById('modalBody').innerHTML = html;
-      document.getElementById('detailModal').classList.remove('hidden');
-    };
-
-    document.getElementById('closeModal').addEventListener('click', () => {
-      document.getElementById('detailModal').classList.add('hidden');
-    });
-    document.getElementById('detailModal').addEventListener('click', e => {
-      if (e.target.id === 'detailModal') e.target.classList.add('hidden');
-    });
-
-    // Init
-    renderCrops();
-    renderMatrix();
-    renderProcessors();
-    renderFish();
-    renderComposter();
-  </script>
+renderCrops();
+renderMatrix();
+renderProcessors();
+renderComposter();
+</script>
 </body>
 </html>
