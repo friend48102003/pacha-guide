@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Roots of Pacha 帕夏時代 — 互動式攻略手冊 v5.3.1</title>
+  <title>Roots of Pacha 帕夏時代 — 互動式攻略手冊 v5.3.2</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -76,6 +76,22 @@
       font-weight: 700;
       border: 1px dashed #64B5F6;
     }
+
+    /* === 固定首欄（作物名稱）方便手機橫向滑動對照 === */
+    .sticky-col {
+      position: sticky;
+      left: 0;
+      z-index: 6;
+      background-color: var(--card-bg);
+      box-shadow: 2px 0 6px rgba(74, 53, 37, 0.08);
+    }
+    th.sticky-col {
+      z-index: 12;
+      background-color: #EDE3D5;
+    }
+    tr:hover td.sticky-col {
+      background-color: #FAF4EC;
+    }
     .best-cell {
       background-color: var(--highlight-best);
       font-weight: 700;
@@ -94,7 +110,7 @@
       background-color: #EDE3D5;
       color: var(--text-earth);
       font-weight: 700;
-      padding: 0.6rem 0.5rem;
+      padding: 0.5rem 0.4rem;
       border-bottom: 2px solid var(--border-wood);
       white-space: nowrap;
       position: sticky;
@@ -102,7 +118,7 @@
       z-index: 5;
     }
     td {
-      padding: 0.5rem;
+      padding: 0.45rem 0.4rem;
       border-bottom: 1px solid #E8DDD0;
       vertical-align: middle;
     }
@@ -200,7 +216,7 @@
         <span class="text-2xl">🌾</span>
         <div>
           <h1 class="text-lg font-bold leading-tight">Roots of Pacha 互動式攻略手冊</h1>
-          <p class="text-xs text-[#E5D5C3]">資料版本 v5.3.1｜68 筆作物與樹產物・22 張精確加工表・50/52 成長階段圖</p>
+          <p class="text-xs text-[#E5D5C3]">資料版本 v5.3.2｜68 筆作物與樹產物・22 張精確加工表・50/52 成長階段圖</p>
         </div>
       </div>
       <div class="flex items-center gap-2">
@@ -249,7 +265,7 @@
         <table id="cropsTable">
           <thead>
             <tr>
-              <th class="text-left">作物</th>
+              <th class="text-left sticky-col min-w-[130px]">作物</th>
               <th class="text-center">種類</th>
               <th class="text-left">種子／來源</th>
               <th class="text-center">生長／再生</th>
@@ -259,8 +275,7 @@
               <th class="text-right">優質</th>
               <th class="text-right">上乘</th>
               <th class="text-right">極佳</th>
-              <th class="text-center">操作</th>
-            </tr>
+                          </tr>
           </thead>
           <tbody id="cropsTbody"></tbody>
         </table>
@@ -289,7 +304,7 @@
         <table>
           <thead>
             <tr>
-              <th class="text-left">作物</th>
+              <th class="text-left sticky-col min-w-[130px]">作物</th>
               <th class="text-right">原作物</th>
               <th class="text-right">果汁/油</th>
               <th class="text-right">果乾/肉乾</th>
@@ -487,16 +502,19 @@
         const growthText = c.growth ? (c.regrowth ? `${c.growth}天 / 每${c.regrowth}天` : `${c.growth}天`) : '—';
         return `
           <tr>
-            <td>
-              <div class="flex items-center gap-2">
+            <td class="sticky-col min-w-[130px]">
+              <div class="flex items-center gap-1.5">
                 ${iconUrl ? `<img src="${iconUrl}" class="icon-sm" alt="${c.zh}" loading="lazy" />` : ''}
-                <div>
-                  <div class="font-bold text-[#4A3525]">${c.zh}</div>
-                  <div class="text-xs text-[#7C6352]">${c.en}${c.note ? ` · <span class="text-[#C26A4A]">${c.note}</span>` : ''}</div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <button onclick="openCropModal('${c.key}')" class="font-bold text-[#4A3525] hover:text-[#C26A4A] text-left leading-tight">${c.zh}</button>
+                    <button onclick="openCropModal('${c.key}')" class="px-1.5 py-0.5 rounded bg-[#5B7052] text-white text-[10px] leading-none hover:opacity-90 shrink-0">詳情</button>
+                  </div>
+                  <div class="text-[11px] text-[#7C6352] truncate max-w-[130px]">${c.en}${c.note ? ` · <span class="text-[#C26A4A]">${c.note}</span>` : ''}</div>
                 </div>
               </div>
             </td>
-            <td class="text-center"><span class="px-2 py-0.5 rounded-full text-xs bg-[#EFE5D8]">${c.category}</span></td>
+            <td class="text-center"><span class="px-2 py-0.5 rounded-full text-xs bg-[#EFE5D8] whitespace-nowrap">${c.category}</span></td>
             <td class="text-xs">${c.location || '—'}</td>
             <td class="text-center text-xs">${growthText}</td>
             <td class="text-center text-xs">${seasons}</td>
@@ -505,12 +523,9 @@
             <td class="text-right font-mono">${val(c.contrib.good)}</td>
             <td class="text-right font-mono">${val(c.contrib.fine)}</td>
             <td class="text-right font-mono font-bold text-[#5B7052]">${val(c.contrib.best)}</td>
-            <td class="text-center">
-              <button onclick="openCropModal('${c.key}')" class="px-2.5 py-1 rounded bg-[#5B7052] text-white text-xs hover:opacity-90">詳情</button>
-            </td>
           </tr>
         `;
-      }).join('') || `<tr><td colspan="11" class="text-center py-6 text-[#7C6352]">找不到符合條件的作物</td></tr>`;
+      }).join('') || `<tr><td colspan="10" class="text-center py-6 text-[#7C6352]">找不到符合條件的作物</td></tr>`;
     }
 
     function renderMatrix() {
@@ -547,7 +562,7 @@
         const iconUrl = getCropIcon(c.key);
         return `
           <tr>
-            <td>
+            <td class="sticky-col min-w-[105px]">
               <div class="flex items-center gap-1.5">
                 ${iconUrl ? `<img src="${iconUrl}" class="icon-sm" alt="" loading="lazy" />` : ''}
                 <span class="font-semibold">${c.zh}</span>
